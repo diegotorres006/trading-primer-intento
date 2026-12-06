@@ -1,0 +1,73 @@
+{
+  "LONG": {
+    "eligible": false,
+    "params": {
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "n_estimators": 200,
+      "subsample": 0.8
+    },
+    "metrics": {
+      "rows": 39334,
+      "mean_realized_r": -0.09314610500269001,
+      "median_realized_r": -0.4605595977058673,
+      "positive_r_rate": 0.3942645039914578,
+      "predicted_r_mean": -0.06516939669554736,
+      "spearman": 0.07500197551612149,
+      "pearson": 0.015973527328822675,
+      "mae": 0.906960078694709,
+      "rmse": 1.0925325090492979,
+      "train_q90_rows": 4198,
+      "train_q90_mean_r": -0.05077432057995115,
+      "train_q10_rows": 3420,
+      "train_q10_mean_r": -0.11347156724908723,
+      "top_bottom_spread_r": 0.06269724666913609,
+      "bin_monotonicity": 0.7575757575757575
+    },
+    "positive_q90_windows": 2,
+    "positive_spearman_windows": 7,
+    "total_wf_windows": 7,
+    "rejection_reasons": [
+      "MIN_TRAIN_Q90_MEAN_R",
+      "MIN_TOP_BOTTOM_SPREAD_R",
+      "MIN_POSITIVE_Q90_WINDOWS"
+    ]
+  },
+  "SHORT": {
+    "eligible": false,
+    "params": {
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "n_estimators": 100,
+      "subsample": 0.8
+    },
+    "metrics": {
+      "rows": 39334,
+      "mean_realized_r": -0.09062525858736636,
+      "median_realized_r": -0.5025179693457773,
+      "positive_r_rate": 0.3831799461026084,
+      "predicted_r_mean": -0.10580913072992013,
+      "spearman": -0.03631711909067914,
+      "pearson": 0.006073388266056201,
+      "mae": 0.916666879305896,
+      "rmse": 1.1111580872851552,
+      "train_q90_rows": 3968,
+      "train_q90_mean_r": -0.12972138351497103,
+      "train_q10_rows": 4384,
+      "train_q10_mean_r": -0.1044250731384976,
+      "top_bottom_spread_r": -0.025296310376473438,
+      "bin_monotonicity": 0.41818181818181815
+    },
+    "positive_q90_windows": 0,
+    "positive_spearman_windows": 2,
+    "total_wf_windows": 7,
+    "rejection_reasons": [
+      "MIN_SPEARMAN",
+      "MIN_TRAIN_Q90_MEAN_R",
+      "MIN_TOP_BOTTOM_SPREAD_R",
+      "MIN_BIN_MONOTONICITY",
+      "MIN_POSITIVE_Q90_WINDOWS",
+      "MIN_POSITIVE_SPEARMAN_WINDOWS"
+    ]
+  }
+}

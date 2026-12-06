@@ -1,0 +1,14 @@
+{
+    "run_id": "ecfa93d2-4cf6-422e-90ab-a36b6bb9311a",
+    "started_at": "2026-09-01T23:33:42.567434+00:00",
+    "finished_at": "2026-09-01T23:35:09.782308+00:00",
+    "model_fits_executed": 224,
+    "development_only": true,
+    "validation_executions": 0,
+    "test_executions": 0,
+    "python_version": "3.11.9",
+    "pandas_version": "3.0.5",
+    "numpy_version": "2.4.6",
+    "xgboost_version": "3.2.0",
+    "results_directory": "C:\\cTraderLogs\\v3\\results_v3_diagnostics\\diag_v3_20260901_233342_ecfa93d2"
+}

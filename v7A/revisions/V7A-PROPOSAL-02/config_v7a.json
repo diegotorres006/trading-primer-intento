@@ -1,0 +1,373 @@
+{
+  "revision": "V7A-PROPOSAL-02",
+  "stage": "BREAKOUT_QUALITY_CONTINUATION_DIAGNOSTICS",
+  "conceptual_approval": true,
+  "execution_authorized": false,
+  "protocol_path": "C:\\cTraderLogs\\v7A\\FROZEN_PROTOCOL_V7A.md",
+  "protocol_sha256": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+  "allowed_workspace": "C:\\cTraderLogs",
+  "development_only": true,
+  "validation_execution_authorized": false,
+  "test_execution_authorized": false,
+  "input_sources": {
+    "v6a_events": {
+      "path": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\breakout_events_v6a.csv",
+      "sha256": "7900d988c2db6b467a12095f0dd61bb8363781bcb6ba0aaac2eebe86f024fb99"
+    },
+    "v6a_summary": {
+      "path": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\summary_v6a.json",
+      "sha256": "480cc5b9dbadd3344447b96de63636062ae3a23e376c357f928933583ae58450"
+    },
+    "v6a_metadata": {
+      "path": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\execution_metadata_v6a.json",
+      "sha256": "b240e51867748fd82aa47bcb4287be7fe05431b040f2cecee954e05a8f0b4fb9"
+    },
+    "m1_development": {
+      "path": "C:\\cTraderLogs\\v6A\\EURUSD_M1_2016_2023.csv",
+      "sha256": "2515ece01a921a13607754879c30d159f3b03c0d85807ba4ef45f08172f0a8c6"
+    },
+    "v4a_archived_oos": {
+      "path": "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\oos_predictions_v4a.csv",
+      "sha256": "591456a4ade1c9e1a6160e99c030e6d2f85715913f92a3b4eac92a7198290a39"
+    },
+    "v4a_archived_metadata": {
+      "path": "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\execution_metadata_v4a.json",
+      "sha256": "3ec48ee832eb32029b41a6d1c9ef5d3239408db6f62bc27159bfc8ff558f1ca2"
+    }
+  },
+  "primary_population": "all eligible V6A CONFIRMED events, LONG and SHORT pooled; not restricted to high-expansion",
+  "eligibility": {
+    "status": "CONFIRMED",
+    "entry_equals_breakout_plus_minutes": 1,
+    "entry_price_match_atol": 1e-10,
+    "horizon_end_exclusive_limit": "2024-01-01T00:00:00Z",
+    "integrity_failure_action": "abort"
+  },
+  "target": {
+    "name": "target_post_breakout_edge_atr",
+    "source": "post_edge_atr",
+    "identity": "post_mfe_atr - post_mae_atr",
+    "identity_atol": 1e-10,
+    "identity_rtol": 1e-10,
+    "horizon_end": "signal timestamp + 1 hour + 600 minutes",
+    "preserve_v6a_partial_horizons": true,
+    "transform": null
+  },
+  "features": [
+    {
+      "index": 1,
+      "name": "v4a_predicted_total_atr",
+      "formula": "predicted_up_atr + predicted_down_atr; magnitud congelada"
+    },
+    {
+      "index": 2,
+      "name": "v4a_expansion_percentile",
+      "formula": "max(train_percentile_up, train_percentile_down); magnitud relativa a TRAIN V4A"
+    },
+    {
+      "index": 3,
+      "name": "v4a_predicted_bias_aligned_atr",
+      "formula": "d × (predicted_up_atr − predicted_down_atr); contraste favorable/adverso ya congelado"
+    },
+    {
+      "index": 4,
+      "name": "v4a_percentile_bias_aligned",
+      "formula": "d × (train_percentile_up − train_percentile_down)"
+    },
+    {
+      "index": 5,
+      "name": "breakout_delay_fraction",
+      "formula": "(b − (t+1h)) en minutos / 120; retraso observado"
+    },
+    {
+      "index": 6,
+      "name": "breakout_overshoot_atr",
+      "formula": "d × (F − L) / A; extremo alcanzado más allá del nivel"
+    },
+    {
+      "index": 7,
+      "name": "signal_h1_range_atr",
+      "formula": "(signal_high − signal_low) / A"
+    },
+    {
+      "index": 8,
+      "name": "momentum_5m_aligned_atr",
+      "formula": "d × (Close_b − Close_(b−5min)) / A"
+    },
+    {
+      "index": 9,
+      "name": "momentum_15m_aligned_atr",
+      "formula": "d × (Close_b − Close_(b−15min)) / A"
+    },
+    {
+      "index": 10,
+      "name": "momentum_30m_aligned_atr",
+      "formula": "d × (Close_b − Close_(b−30min)) / A"
+    },
+    {
+      "index": 11,
+      "name": "path_efficiency_30m_aligned",
+      "formula": "d × (Close_b − Close_(b−30min)) / Σ_W30 abs(ΔC_i); rango [−1,+1]"
+    },
+    {
+      "index": 12,
+      "name": "tick_volume_imbalance_15m_aligned",
+      "formula": "Σ_W15[d × sign(Close_i−Open_i) × TickVolume_i] / Σ_W15 TickVolume_i; doji=0"
+    },
+    {
+      "index": 13,
+      "name": "tick_volume_acceleration_5_vs_25",
+      "formula": "ln((mean_W5 TickVolume + 1)/(mean_P25 TickVolume + 1)); actividad reciente frente a previa"
+    },
+    {
+      "index": 14,
+      "name": "range_acceleration_5_vs_25",
+      "formula": "(mean_W5 R − mean_P25 R)/(mean_W5 R + mean_P25 R), R=(High−Low)/A; proxy de aceleración de volatilidad, [−1,+1]"
+    },
+    {
+      "index": 15,
+      "name": "breakout_body_aligned_atr",
+      "formula": "d × (Close_b − Open_b) / A"
+    },
+    {
+      "index": 16,
+      "name": "breakout_close_location_aligned",
+      "formula": "d × [2(Close_b−Low_b)/(High_b−Low_b)−1]"
+    },
+    {
+      "index": 17,
+      "name": "rejection_from_favorable_extreme_atr",
+      "formula": "−d × (F − Close_b) / A; retroceso desde el extremo favorable, siempre <=0; incluye mecha/rechazo, no otra variable duplicada de wick"
+    },
+    {
+      "index": 18,
+      "name": "breakout_close_beyond_level_atr",
+      "formula": "d × (Close_b − L) / A; retención o rechazo del nivel al cierre"
+    },
+    {
+      "index": 19,
+      "name": "entry_open_beyond_level_atr",
+      "formula": "d × (Open_e − L) / A; posición real al entrar"
+    },
+    {
+      "index": 20,
+      "name": "entry_gap_aligned_atr",
+      "formula": "d × (Open_e − Close_b) / A; cambio de precio ya conocido al Open"
+    },
+    {
+      "index": 21,
+      "name": "history_coverage_30m",
+      "formula": "número de timestamps M1 observados en W30 / 30; cobertura exclusivamente pasada"
+    }
+  ],
+  "feature_rules": {
+    "historical_information_cutoff": "breakout M1 inclusive",
+    "entry_bar_allowed_fields": [
+      "Open"
+    ],
+    "timestamps": "datetime64[ns, UTC]",
+    "lookbacks_exact_clock_minutes": [
+      5,
+      15,
+      30
+    ],
+    "acceleration_recent_minutes": 5,
+    "acceleration_preceding_minutes": 25,
+    "missing_history_feature_value": "NaN",
+    "complete_history_zero_denominator_value": 0,
+    "volume_log_offset": 1,
+    "future_features_prohibited": true,
+    "raw_direction_or_fold_as_feature": false
+  },
+  "model": {
+    "class": "XGBRegressor",
+    "parameters": {
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "n_estimators": 200,
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "subsample": 0.8,
+      "colsample_bytree": 1.0,
+      "min_child_weight": 1.0,
+      "gamma": 0,
+      "reg_alpha": 0,
+      "reg_lambda": 1,
+      "max_delta_step": 0,
+      "max_bin": 256,
+      "base_score": 0.0,
+      "tree_method": "hist",
+      "device": "cpu",
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "missing": "NaN (native missing; deserialize to floating NaN)",
+    "sample_weight": null,
+    "fits": 5,
+    "early_stopping": false,
+    "oos_eval_set_during_fit": false,
+    "parameter_search": false,
+    "final_development_refit": false
+  },
+  "environment_proposed": {
+    "python": "3.11.9",
+    "xgboost": "3.2.0",
+    "pandas": "3.0.5",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0"
+  },
+  "walk_forward": {
+    "assignment": "entry_time_utc",
+    "expanding": true,
+    "shuffle": false,
+    "train_start": "first eligible archived event in 2017",
+    "train_rule": "entry < S and horizon_end <= S",
+    "oos_rule": "S <= entry < E and horizon_end <= E and horizon_end < 2024-01-01T00:00:00Z",
+    "min_train_each_fold": 3000,
+    "min_oos_each_fold": 2000,
+    "folds": [
+      {
+        "v7a_fold": 0,
+        "oos_year": 2019,
+        "S": "2019-01-01T00:00:00Z",
+        "E": "2020-01-01T00:00:00Z"
+      },
+      {
+        "v7a_fold": 1,
+        "oos_year": 2020,
+        "S": "2020-01-01T00:00:00Z",
+        "E": "2021-01-01T00:00:00Z"
+      },
+      {
+        "v7a_fold": 2,
+        "oos_year": 2021,
+        "S": "2021-01-01T00:00:00Z",
+        "E": "2022-01-01T00:00:00Z"
+      },
+      {
+        "v7a_fold": 3,
+        "oos_year": 2022,
+        "S": "2022-01-01T00:00:00Z",
+        "E": "2023-01-01T00:00:00Z"
+      },
+      {
+        "v7a_fold": 4,
+        "oos_year": 2023,
+        "S": "2023-01-01T00:00:00Z",
+        "E": "2024-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "quality_selection": {
+    "source_distribution": "in-sample scores of complete TRAIN from same V7A fold model",
+    "formula": "searchsorted(sorted(train_scores), score, side='right') / len(train_scores)",
+    "comparison": ">=",
+    "percentile": 0.9,
+    "recompute_on_oos": false,
+    "recompute_within_high_expansion": false,
+    "alternate_thresholds": false
+  },
+  "v4a_lineage": {
+    "allowed": "consume and verify only per-event archived OOS predictions and percentiles",
+    "retrain": false,
+    "refit": false,
+    "recalibrate": false,
+    "regenerate_models": false,
+    "regenerate_predictions": false,
+    "recompute_percentiles": false,
+    "run_inference_from_v4a_model": false,
+    "per_event_metadata": [
+      "v4a_source_run_id",
+      "v4a_source_fold",
+      "v4a_oos_source_sha256",
+      "v7a_fold"
+    ],
+    "source_fold_column": "window in archived V4A OOS, preserved as window in V6A",
+    "alignment_keys": [
+      "signal_timestamp_utc",
+      "target",
+      "source_fold"
+    ],
+    "up_down_same_source_fold_required": true,
+    "cannot_prove_lineage_action": "abort without regenerating"
+  },
+  "high_expansion": {
+    "definition": "max(train_percentile_up, train_percentile_down) >= 0.90",
+    "percentile_threshold": 0.9,
+    "role": "additional required consistency gate G8; does not change primary TRAIN or evaluation population"
+  },
+  "gates": {
+    "G1": {
+      "min_oos_rows": 20000,
+      "min_quality_q90_rows": 1000,
+      "min_quality_q90_rows_each_year": 100
+    },
+    "G2": {
+      "min_pooled_spearman": 0.1
+    },
+    "G3": {
+      "min_pooled_quality_q90_mean_target_atr": 0.2
+    },
+    "G4": {
+      "min_pooled_quality_q90_dominance": 0.55
+    },
+    "G5": {
+      "min_pooled_quality_q90_uplift_atr": 0.2
+    },
+    "G6": {
+      "year_spearman_strictly_greater_than": 0.0,
+      "min_positive_years": 4,
+      "total_years": 5
+    },
+    "G7": {
+      "year_quality_q90_mean_target_strictly_greater_than": 0.0,
+      "year_uplift_strictly_greater_than": 0.0,
+      "conditions_simultaneous": true,
+      "min_positive_years": 4,
+      "total_years": 5
+    },
+    "G8": {
+      "scope": "V4A high-expansion eligible OOS",
+      "quality_selection": "same V7A q90 percentile relative to full TRAIN, intersect high-expansion",
+      "baseline": "all eligible high-expansion OOS events in the same year, including selected",
+      "year_quality_q90_mean_target_strictly_greater_than": 0.0,
+      "year_uplift_strictly_greater_than": 0.0,
+      "conditions_simultaneous": true,
+      "min_positive_years": 4,
+      "total_years": 5,
+      "empty_or_nonfinite_year": "does not count positive; denominator remains five",
+      "additional_magnitude_threshold": null,
+      "dominance_threshold": null,
+      "sample_size_threshold": null
+    }
+  },
+  "all_gates_required": true,
+  "macro_descriptive": {
+    "scope": "primary population",
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "year_weight": 0.2,
+    "macro_mean_edge_q90_atr": "sum(year mean target quality q90) / 5",
+    "macro_uplift_q90_atr": "sum(year mean target quality q90 - year mean target all eligible OOS) / 5",
+    "any_year_undefined": "corresponding macro undefined; no skipna or reweighting",
+    "replaces_pooled": false,
+    "approval_gate": false
+  },
+  "authoritative_protocol_sections": {
+    "1": "## 1. Antecedente cerrado e hipótesis nueva\n\nV6A está oficialmente RECHAZADA para V6B económico. Hallazgos oficiales: 5.875 confirmadas de alta expansión; edge −0,07049 ATR; dominancia 48,70%; ventanas positivas 3/7; lift MFE 1,5607×. No se modifican sus thresholds, motor ni resultados. V4A identifica expansión, pero el primer breakout H1 no aportó la dirección explotable exigida.\n\nV7A pregunta si, **después de observar ese breakout**, la geometría y el recorrido ya disponibles permiten ordenar su edge futuro. Es regresión de calidad/continuación condicionada a una dirección observada; no clasificación LONG/SHORT, no inversión de dirección, no segundo breakout ni redefinición de entrada.\n\nLa evidencia V7A será DEVELOPMENT. La reutilización de este período y de modelos elegidos durante el desarrollo no constituye validación independiente. Aprobar V7A solo justificaría considerar una siguiente etapa mediante un nuevo protocolo; no autoriza backtest económico, VALIDATION o TEST.\n\n",
+    "2": "## 2. Fuentes, universo y elegibilidad\n\nFuentes permitidas:\n\n- `C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\breakout_events_v6a.csv` y sus summary/metadata para linaje.\n- `C:\\cTraderLogs\\v6A\\EURUSD_M1_2016_2023.csv`, columnas TimestampUTC/Open/High/Low/Close/TickVolume.\n- Predicciones y percentiles OOS V4A ya archivados en `C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\oos_predictions_v4a.csv`, junto con especificaciones y metadatos archivados para auditar su linaje; sin reentrenar, refitear, recalibrar o regenerar modelos/predicciones V4A.\n\nNo se necesita cargar el dataset H1 mixto de 2016–2026 para construir V7A. Los eventos ya contienen ATR, niveles, scores y percentiles necesarios. Todos los tiempos se normalizan a `datetime64[ns, UTC]`.\n\n**Población primaria:** todos los eventos `breakout_status == CONFIRMED` de la corrida corregida V6A, LONG y SHORT juntos. Son 36.432 eventos fuente antes de las nuevas restricciones temporales. No se limita el entrenamiento a las 5.875 confirmaciones de alta expansión.\n\nElegibilidad causal, previa a targets y scores V7A:\n\n1. Señal, confirmación, entrada y horizonte nominal pertenecen a DEVELOPMENT; ninguna fecha alcanza 2024.\n2. `entry_time_utc == breakout_time_utc + 1 minuto`. V6A admitía el siguiente M1 disponible, que a veces salta minutos; V7A excluye esos casos para cumplir literalmente el instante solicitado. No desplaza entradas ni recalcula sus targets. Registrar el número excluido sin utilizar su edge para decidir.\n3. El Open de esa M1 debe coincidir con `entry_price` V6A, tolerancia absoluta 1e-10 de precio; ATR positivo y datos esenciales finitos; OHLC de confirmación válido, timestamp único. Una inconsistencia aborta la corrida: no se depura por resultado.\n4. Reglas de purga y pertenencia a ventanas de la sección 6.\n\nCada evento se identifica por timestamp H1 + confirmación + entrada; no agrupar, desduplicar señales distintas, equilibrar direcciones ni submuestrear según target. El solapamiento entre eventos permanece documentado.\n\n**Subgrupo congelado con gate adicional de consistencia G8:** alta expansión V4A `max(train_percentile_up, train_percentile_down) >= 0.90`, idéntica a la selección high-expansion V6A. TRAIN y evaluación primaria siguen usando todos los breakouts confirmados elegibles. Dentro de este subgrupo se aplica la misma selección V7A q90, calculada respecto al TRAIN completo de su fold: no se reentrena ni se recalculan percentiles de calidad dentro del subgrupo. Para aprobar, su mean target q90 debe ser >0 y su uplift frente al baseline high-expansion debe ser >0 simultáneamente en al menos 4/5 años. No se añaden mínimos de magnitud, dominancia ni tamaño de muestra al subgrupo. G8 es obligatorio además de G1–G7; un buen resultado del subgrupo no rescata un fallo primario.\n\n",
+    "3": "## 3. Target y horizonte\n\n`target_post_breakout_edge_atr = post_breakout_MFE_ATR - post_breakout_MAE_ATR`.\n\nMapeo exacto: copiar `post_edge_atr` del evento V6A y verificar su igualdad con `post_mfe_atr - post_mae_atr` mediante atol=1e-10, rtol=1e-10. No se redefine ni recorta el target, ni se winsoriza, binariza, log-transforma o normaliza usando su distribución.\n\nSean `t` la apertura de la H1 señal, `b` la apertura de la M1 que confirma y `e=b+1min` la entrada. El horizonte nominal termina en **h = t + 1h + 600min**, no en e+600min. Se conservan el precio de entrada, ATR de H1 señal y política de horizonte parcial de V6A. El label abarca las M1 disponibles con apertura en [e,h). No se usan datos de 2024 para completar horizontes.\n\nLos targets de TRAIN solo son utilizables cuando su horizonte nominal ya terminó. La dominancia descriptiva es `target > 0`; target=0 cuenta como no favorable. MFE−MAE no es P&L ni retorno de una salida ejecutable.\n\n",
+    "4": "## 4. Instante de información, signos y 21 features\n\nLa predicción se emite al conocer **únicamente el Open de e**. Se permite OHLC/TickVolume completos de b y anteriores. Se prohíben High, Low, Close y TickVolume de e, y cualquier M1 posterior. También se prohíbe obtener disponibilidad de features a partir de una búsqueda hacia adelante.\n\nNotación: d=+1 para LONG y −1 para SHORT; A=atr_14 de H1 señal; L=signal_high para LONG y signal_low para SHORT; F=High_b para LONG y Low_b para SHORT. Positivo en una variable de movimiento significa favorable al breakout en ambas direcciones. Las magnitudes neutrales de expansión/actividad/rango/cobertura no representan dirección.\n\n`Wk = {b−(k−1)min, ..., b}`, k aperturas M1 exactas de reloj. `P25 = {b−29min, ..., b−5min}` son los 25 minutos anteriores a W5: no se solapan. ΔC_i=C_i−C_(i−1min). Para momentum/eficiencia hace falta también el close en el minuto inmediatamente anterior a la ventana. No se sustituyen minutos por los últimos k registros disponibles.\n\n| # | Feature | Fórmula y significado |\n|---|---|---|\n| 1 | v4a_predicted_total_atr | predicted_up_atr + predicted_down_atr; magnitud congelada |\n| 2 | v4a_expansion_percentile | max(train_percentile_up, train_percentile_down); magnitud relativa a TRAIN V4A |\n| 3 | v4a_predicted_bias_aligned_atr | d × (predicted_up_atr − predicted_down_atr); contraste favorable/adverso ya congelado |\n| 4 | v4a_percentile_bias_aligned | d × (train_percentile_up − train_percentile_down) |\n| 5 | breakout_delay_fraction | (b − (t+1h)) en minutos / 120; retraso observado |\n| 6 | breakout_overshoot_atr | d × (F − L) / A; extremo alcanzado más allá del nivel |\n| 7 | signal_h1_range_atr | (signal_high − signal_low) / A |\n| 8 | momentum_5m_aligned_atr | d × (Close_b − Close_(b−5min)) / A |\n| 9 | momentum_15m_aligned_atr | d × (Close_b − Close_(b−15min)) / A |\n| 10 | momentum_30m_aligned_atr | d × (Close_b − Close_(b−30min)) / A |\n| 11 | path_efficiency_30m_aligned | d × (Close_b − Close_(b−30min)) / Σ_W30 abs(ΔC_i); rango [−1,+1] |\n| 12 | tick_volume_imbalance_15m_aligned | Σ_W15[d × sign(Close_i−Open_i) × TickVolume_i] / Σ_W15 TickVolume_i; doji=0 |\n| 13 | tick_volume_acceleration_5_vs_25 | ln((mean_W5 TickVolume + 1)/(mean_P25 TickVolume + 1)); actividad reciente frente a previa |\n| 14 | range_acceleration_5_vs_25 | (mean_W5 R − mean_P25 R)/(mean_W5 R + mean_P25 R), R=(High−Low)/A; proxy de aceleración de volatilidad, [−1,+1] |\n| 15 | breakout_body_aligned_atr | d × (Close_b − Open_b) / A |\n| 16 | breakout_close_location_aligned | d × [2(Close_b−Low_b)/(High_b−Low_b)−1] |\n| 17 | rejection_from_favorable_extreme_atr | −d × (F − Close_b) / A; retroceso desde el extremo favorable, siempre <=0; incluye mecha/rechazo, no otra variable duplicada de wick |\n| 18 | breakout_close_beyond_level_atr | d × (Close_b − L) / A; retención o rechazo del nivel al cierre |\n| 19 | entry_open_beyond_level_atr | d × (Open_e − L) / A; posición real al entrar |\n| 20 | entry_gap_aligned_atr | d × (Open_e − Close_b) / A; cambio de precio ya conocido al Open |\n| 21 | history_coverage_30m | número de timestamps M1 observados en W30 / 30; cobertura exclusivamente pasada |\n\nTickVolume es un **proxy de actividad por ticks**, no volumen negociado ni flujo comprador/vendedor real. La regla con el signo del cuerpo es una aproximación declarada, no una identificación de agresores.\n\nPolítica fija de faltantes y denominadores:\n\n- Momentum k y eficiencia requieren todos los minutos de su ventana y su close anterior; si falta alguno, feature=NaN. Imbalance requiere W15 completo; aceleraciones requieren W30 completo; si faltan minutos, NaN. Coverage cuenta lo observado, sin imputar precios.\n- Con historia completa, denominador cero en eficiencia, imbalance o aceleración de rango produce 0; rango b cero produce close_location=0. No usar epsilons ajustables ni winsorizar extremos. El +1 de volumen es fijo y solo evita log(0).\n- TickVolume faltante, no finito o negativo invalida las features de volumen que lo usan (NaN) y se audita. OHLC esenciales inválidos, duplicados o desalineados son error de integridad y abortan; no se eliminan filas a conveniencia.\n- XGB maneja NaN de forma nativa. No eliminar eventos por faltantes de features históricas, imputar con futuro, elegir features por importancia ni cambiar la política tras ver rendimiento.\n\nLista cerrada: no se reutilizan las 158 features V5B. No entran como X: dirección cruda, timestamps/año, window/run_id/IDs, etiquetas V4A realizadas, `realized_original_bias_atr`, cualquier `post_*`, `dominance_correct`, `final_return_atr`, `first_1atr_outcome` o cobertura futura. `post_minutes_available` es duración nominal V6A y tampoco se usa.\n\nSeparación de implementación exigida tras autorización: `build_features(past_m1_through_b, entry_open_only, frozen_context)` no recibe targets ni OHLCV completos de e. Los labels se unen después por event_id con validación uno-a-uno. Prueba causal obligatoria con series sintéticas: alterar OHLCV de e salvo Open y cualquier barra posterior no puede alterar ninguna X; tampoco los gaps futuros. Una reflexión de precios y LONG↔SHORT conserva las features alineadas al intercambiar los scores UP/DOWN.\n\n",
+    "5": "## 5. Modelo único\n\nUn solo tipo de modelo y configuración, `XGBRegressor`. Un ajuste nuevo por cada una de las cinco ventanas; **5 fits totales**, ningún ensemble, modelo por dirección, stacking adicional o refit final sobre todo DEVELOPMENT.\n\nParámetros: objective=`reg:squarederror`, eval_metric=`rmse`, n_estimators=200, learning_rate=0.01, max_depth=3, subsample=0.8, colsample_bytree=1.0, min_child_weight=1.0, gamma=0, reg_alpha=0, reg_lambda=1, max_delta_step=0, max_bin=256, base_score=0.0, tree_method=`hist`, device=`cpu`, random_state=42, n_jobs=1, missing=NaN. sample_weight ausente: igual peso por evento. Se fijan estos valores por simplicidad y continuidad con la arquitectura anterior; no por resultados V7A.\n\nNo búsqueda, early stopping, eval_set OOS durante fit, escalado, selección de features, balanceo, calibración de predicciones ni optimización de semilla. El número de árboles permanece 200. Versión propuesta de entorno encontrada sin entrenar: Python 3.11.9; XGBoost 3.2.0; pandas 3.0.5; numpy 2.4.6; scipy 1.17.1; scikit-learn 1.9.0. Si el entorno cambia, registrar y resolver compatibilidad antes de ejecutar; no comparar versiones por rendimiento.\n\n",
+    "6": "## 6. Walk-Forward nuevo y purga\n\nLa asignación se hace por **entry_time_utc**, nunca por window V4A/V6A. Orden estable por entrada, confirmación, señal. TRAIN expanding desde el primer evento elegible de 2017; 2017–2018 sirven de arranque y no aportan evaluación OOS V7A.\n\n| WF nuevo | TRAIN por entry_time UTC | OOS DEVELOPMENT por entry_time UTC |\n|---|---|---|\n| 0 | primer evento elegible de 2017 hasta <2019-01-01 | [2019-01-01, 2020-01-01) |\n| 1 | primer evento elegible de 2017 hasta <2020-01-01 | [2020-01-01, 2021-01-01) |\n| 2 | primer evento elegible de 2017 hasta <2021-01-01 | [2021-01-01, 2022-01-01) |\n| 3 | primer evento elegible de 2017 hasta <2022-01-01 | [2022-01-01, 2023-01-01) |\n| 4 | primer evento elegible de 2017 hasta <2023-01-01 | [2023-01-01, 2024-01-01) |\n\nTodas las fronteras son 00:00:00 UTC. Para un año con inicio S y fin exclusivo E:\n\n- TRAIN: entry<S **y horizon_end<=S**. Esto purga cualquier label aún no disponible al origen del fit.\n- OOS: S<=entry<E **y horizon_end<=E**, con guardia global estricta horizon_end<2024-01-01. No se puntúan outcomes que invadan el siguiente bloque anual.\n- No entrenar con eventos futuros, shuffle, k-fold aleatorio ni holdout de 2024. Los eventos OOS de años previos pueden incorporarse al TRAIN de años posteriores cuando sus labels estén disponibles.\n- No se añade embargo arbitrario: la purga por intervalos reales [entry,horizon_end) evita solapamiento de targets a través de la frontera. Historia de features anterior a S es lícita y disponible; solapamiento dentro de TRAIN u OOS se informa.\n- Mínimos operativos previos a fit: >=3.000 eventos TRAIN y >=2.000 OOS en cada año, después de elegibilidad/purga. Si no hay cinco ventanas factibles, declarar INSUFFICIENT_DATA y detener, sin acortar años ni reducir mínimos.\n\nLinaje V4A: **V7A solo puede consumir las predicciones y percentiles OOS V4A ya archivados para cada evento. Está prohibido reentrenar, refitear, recalibrar o regenerar modelos/predicciones V4A durante V7A.** Los valores UP/DOWN y sus percentiles se leen de los eventos V6A y se contrastan con el archivo OOS V4A de origen mediante timestamp de señal, target y fold. No se ejecuta ningún modelo V4A ni se vuelve a calcular ningún percentil V4A.\n\nRegistrar por evento `v4a_source_run_id`, `v4a_source_fold` y SHA256 del archivo OOS V4A de origen. `v4a_source_fold` corresponde al campo `window` original V4A conservado en V6A; comprobar que UP y DOWN provienen del mismo fold del archivo fuente. El fold V7A se registra por separado. Estos identificadores son metadatos de auditoría, nunca features.\n\nQue distintos eventos procedan de distintos folds históricos V4A no implica actualización de modelos durante V7A: todos sus scores ya existen y permanecen inmutables. Auditar mediante los registros históricos la disponibilidad del último label TRAIN de cada fold de origen usando el cierre de la última barra H1 consumida por ese label, no un desplazamiento de diez horas. Debe preceder o igualar el cierre de la señal y la entrada V7A. Si no se puede acreditar el linaje o hay discrepancias con el archivo OOS, abortar sin reconstruir predicciones. No se reutilizan los folds V4A como evaluación V7A. Los labels realizados V4A no entran en X.\n\n",
+    "7": "## 7. Selección de calidad congelada y métricas\n\nUna sola selección primaria: **percentil TRAIN del score V7A >=0,90**. Es distinta del percentil de expansión V4A.\n\nEn cada fit, predecir X_TRAIN con ese mismo modelo de 200 árboles; sea T la lista de predicciones TRAIN ordenada. Para cualquier score z: `quality_train_percentile(z) = searchsorted(T, z, side='right') / len(T)`. Se incluyen empates por la derecha. Seleccionado q90 si percentil>=0,90. No calcular cuantiles sobre OOS, no forzar que 10% OOS sea seleccionado, no probar q80/q95/pred>0 y no usar el subgrupo de mejor resultado. Esta calibración usa predicciones in-sample TRAIN; se declara su posible desplazamiento fuera de muestra, sin corregirlo a posteriori.\n\nLa selección se congela para el año completo. Para gráficos descriptivos, bottom q10 significa percentil<=0,10. Diez bins: [0,0.1), [0.1,0.2), ..., [0.9,1], incluyendo 1 en el último. Las cohortes q10 y q90 siguen sus desigualdades exactas aunque sus empates no coincidan con esos bins.\n\nMétricas primarias, por año y agrupadas usando todos los eventos OOS elegibles con igual peso:\n\n- Spearman(score V7A, target); empates con rangos promedio; score o target constante -> correlación no definida, no pasa.\n- N OOS, N q90, tasa de selección, mean/median target q90, dominance q90=P(target>0).\n- Baseline: todos los eventos OOS elegibles del mismo año; pooled baseline=todos los OOS elegibles de los cinco años. Uplift absoluto=mean(target q90)−mean(target baseline), en ATR. No ratio de edge con baseline cercano a cero/negativo.\n- Estabilidad: años con Spearman>0; años en que mean(target q90)>0 **y** uplift q90>0 simultáneamente.\n\nConsistencia high-expansion G8: para cada año y, sea H_y el conjunto de todos los OOS elegibles de alta expansión V4A y QH_y su intersección con la selección de calidad V7A q90. `edge_q90_high_expansion_y = mean(target en QH_y)` y `uplift_high_expansion_y = mean(target en QH_y) − mean(target en H_y)`. El baseline incluye a todos los high-expansion elegibles del año, no solo los no seleccionados. El año cuenta para G8 únicamente si ambas métricas son finitas y estrictamente >0. Un año sin baseline o sin selección q90 en el subgrupo no cuenta como positivo; el denominador permanece en cinco años, sin añadir otro umbral de muestra.\n\n**Macro-promedios descriptivos adicionales de la población primaria:** `macro_mean_edge_q90_atr = (1/5) × Σ_y mean(target q90 del año y)` y `macro_uplift_q90_atr = (1/5) × Σ_y [mean(target q90 del año y) − mean(target baseline del año y)]`, para y=2019,2020,2021,2022,2023. Cada año pesa exactamente 1/5, independientemente del número de eventos. Se reportan junto a los agregados pooled existentes; no los sustituyen ni constituyen un criterio adicional de aprobación. Si alguna de las cinco medias necesarias no está definida, el macro-promedio correspondiente se registra como no definido; no se omiten años ni se redistribuyen sus pesos.\n\nDescriptivas sin poder de aprobación alternativo: Pearson, MAE/RMSE/R², MAE/RMSE de predictor constante igual a media y_TRAIN de su fold, media/mediana/p10/p90 del target, mean MFE y MAE q90, retorno final V6A y primer paso +/-1ATR, q10 y spread q90−q10, deciles/monotonía, importancia gain por feature/fold, resultados LONG/SHORT y macro-promedios indicados. Las métricas restantes del subgrupo high-expansion son descriptivas salvo la consistencia expresamente exigida por G8. Ninguna descriptiva cambia la selección, el modelo o el dictamen. No se realizan tests iid ni se presentan los eventos solapados como trades independientes.\n\n",
+    "8": "## 8. Criterios de aprobación propuestos — todos obligatorios\n\n| ID | Criterio primario predeclarado | Mínimo |\n|---|---|---|\n| G1 | Muestra OOS y selección de calidad | N OOS>=20.000; N q90>=1.000; N q90>=100 en cada uno de los cinco años |\n| G2 | Correlación de calidad OOS agrupada | Spearman>=0,10 |\n| G3 | Edge medio de calidad q90 OOS | >=+0,20 ATR |\n| G4 | Dominancia de calidad q90 OOS | >=55% |\n| G5 | Mejora absoluta q90 frente a todos los elegibles OOS | >=+0,20 ATR |\n| G6 | Estabilidad de ordenación | Spearman>0 en >=4/5 años |\n| G7 | Estabilidad de continuación e incremento | mean target q90>0 y uplift q90>0 simultáneamente en >=4/5 años |\n| G8 | Consistencia en el subgrupo congelado V4A high-expansion >=q90 | mean target de la selección V7A q90>0 y uplift vs baseline high-expansion>0 simultáneamente en >=4/5 años; sin otros mínimos de magnitud, dominancia o muestra del subgrupo |\n\nJustificación ex ante: G1 evita aprobar una cola mínima; G2/G6 requieren capacidad de ordenar y persistencia; G3/G4 requieren calidad favorable; G5 exige valor incremental sobre la población de breakouts, no solo una media de mercado; G7 impide que un solo año domine la conclusión. Los tamaños y valores son decisiones metodológicas propuestas ahora, sin evaluar V7A. Los 0,20 ATR y 55% preservan exigencia de calidad semejante a la etapa anterior, no son estimaciones de rentabilidad neta.\n\nG1–G7 permanecen sin cambios. G8 añade exclusivamente la consistencia solicitada dentro de high-expansion, sin modificar la población de TRAIN, la evaluación primaria, el modelo ni el q90 de calidad. Los macro-promedios son descriptivos y no añaden gates.\n\nEvaluación con precisión completa, no cifras redondeadas. Cinco ventanas obligatorias. Una métrica requerida no finita, muestra insuficiente o fallo de auditoría nunca aprueba. Para el conteo anual de G8 se aplica exactamente la regla de finitud y años positivos de la sección 7. Estados: APPROVED_DIAGNOSTIC si pasan todas las auditorías y G1–G8; REJECTED si una métrica válida falla; INSUFFICIENT_DATA si faltan ventanas/muestra; INVALID_RUN si falla integridad o causalidad. Ninguno habilita automáticamente otra etapa.\n\n",
+    "9": "## 9. Registro y controles de ejecución futura\n\nEstado actual: cero construcciones de dataset/features V7A, cero fits, cero diagnósticos V7A, cero ejecuciones VALIDATION/TEST. No hay runner habilitado en esta entrega. Solo se diseñó el protocolo, configuración y esquema de features, y se registraron hashes/documentos. La autorización del usuario es una condición pendiente, no inferible del nombre FROZEN_PROTOCOL.\n\nAntes del primer fit, tras autorización:\n\n1. Registrar autorización y SHA256 de la revisión aprobada; comprobar igualdad protocolo/config/features y hashes fuente. Guardar snapshot inmutable de código/config/protocolo, versión de librerías, seed, comando y timestamps UTC en carpeta nueva con UUID.\n2. Ejecutar únicamente auditoría causal y preparación DEVELOPMENT: linaje V4A, identidad de target V6A, columnas permitidas, entrada exacta, nanosegundos, cobertura pasada y rangos/purgas. Probar invariancia a mutaciones del futuro e inversión LONG/SHORT con datos sintéticos. Registrar todos los descartes por reglas previas, sin examinar rendimiento para cambiarlas.\n3. Construir una sola matriz con las 21 features; guardar SHA256, NaN por feature, timestamps máximos de fuente por evento y split manifest con pertenencia TRAIN/OOS y horizon_end. Abort si alguna X usa información posterior al instante permitido.\n4. Correr exactamente cinco fits V7A con la configuración aprobada; guardar cada modelo, predicciones TRAIN necesarias para reproducir ECDF y predicciones OOS con score/percentil/cohorte/event_id/target y metadatos `v4a_source_run_id`, `v4a_source_fold`, SHA256 del OOS V4A y fold V7A separado. Cero fits, refits, recalibraciones o regeneraciones V4A. Nunca sobrescribir un run; guardar hashes fuente antes y después.\n5. Exportar `oos_predictions_v7a.csv`, `walk_forward_diagnostics_v7a.csv`, `quality_selection_diagnostics_v7a.csv`, `train_percentile_bins_v7a.csv`, `feature_importance_v7a.csv`, `data_audit_v7a.json`, `split_manifest_v7a.csv`, `summary_v7a.json`, `execution_metadata_v7a.json`, `analysis_system_v7a.log`, `manifest_sha256.json` y modelos por fold. Los archivos de preparación pertenecen al mismo run.\n6. Recalcular G1–G8 automáticamente desde OOS y contrastar todos los agregados pooled y macro-promedios descriptivos. Guardar por año las métricas y el booleano de consistencia high-expansion de G8. Registrar dictamen y razón de cada filtro. La ejecución fallida o abortada también conserva carpeta, logs, configuración, error y hashes; nunca se elimina del historial.\n\nNo realizar búsquedas posteriores, modificar cohorts ni thresholds, borrar corridas negativas, iniciar una versión económica o tocar VALIDATION 2024 / TEST 2025–2026 sin una nueva instrucción explícita del usuario.\n"
+  }
+}

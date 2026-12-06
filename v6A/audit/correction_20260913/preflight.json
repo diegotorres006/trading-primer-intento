@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-09-13T06:13:25.709231+00:00",
+  "status": "PASS",
+  "python": "3.11.9",
+  "pandas": "3.0.5",
+  "numpy": "2.4.6",
+  "checks": [
+    "Frozen protocol, config, engine, data and predictions hashes unchanged",
+    "Explicit nanoseconds agree with Timestamp.value",
+    "Five synthetic causal cases: LONG, SHORT, same-M1 ambiguity, no breakout, confirmation endpoint excluded",
+    "Actual DEVELOPMENT inputs align in ns; all OOS outcome horizons before 2024; finite valid OHLC/ATR"
+  ],
+  "unit_evidence": {
+    "inferred_dtype": "datetime64[us, UTC]",
+    "raw_integer": 1451869200000000,
+    "timestamp_value_ns": 1451869200000000000,
+    "corrected_dtype": "datetime64[ns, UTC]"
+  },
+  "oos_rows": 39334,
+  "selected_rows": 6060,
+  "oos_first": "2017-08-30 17:00:00+00:00",
+  "oos_last": "2023-12-29 11:00:00+00:00",
+  "m1_rows": 2965722,
+  "m1_first": "2016-01-03 22:05:00+00:00",
+  "m1_last": "2023-12-29 21:24:00+00:00",
+  "hard_filters": {
+    "min_selected_confirmed_rows": 1000,
+    "min_selected_mean_edge_atr": 0.2,
+    "min_selected_dominance_rate": 0.55,
+    "min_positive_edge_windows": 5,
+    "min_selected_mfe_lift_vs_all": 1.1
+  },
+  "corrected_runner_sha256": "645EF8DEC922CC677505B047F9FE3C4AD91FCAE97616D32D4079BC2A7DDF7E59",
+  "validation_executions": 0,
+  "test_executions": 0
+}

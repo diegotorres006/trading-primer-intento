@@ -1,0 +1,18 @@
+{
+  "kind": "V8A invalid historical quote diagnostic",
+  "timestamp_utc": "2017-11-01T06:33:44.9870000Z",
+  "reason": "ASK_BELOW_BID",
+  "bid_text": "1.16406",
+  "ask_text": "1.16405",
+  "bid_roundtrip": "1.16406",
+  "ask_roundtrip": "1.16405",
+  "previous_timestamp_utc": "2017-11-01T06:33:44.6760000Z",
+  "previous_bid_text": "1.16406",
+  "previous_ask_text": "1.16407",
+  "previous_bid_roundtrip": "1.16406",
+  "previous_ask_roundtrip": "1.16407",
+  "rows_written_before_failure": 11187,
+  "ticks_seen_before_target_month": 55762232,
+  "partial_csv_bytes": 523149,
+  "peak_working_set_bytes_approx": 912068608
+}

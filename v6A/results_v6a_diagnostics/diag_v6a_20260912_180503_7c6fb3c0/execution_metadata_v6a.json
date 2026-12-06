@@ -1,0 +1,19 @@
+{
+  "run_id": "7c6fb3c0-1251-4cf1-b570-4f3ca4232c3b",
+  "started_at": "2026-09-12T18:05:03.796437+00:00",
+  "finished_at": "2026-09-12T18:05:09.036046+00:00",
+  "stage": "V6A_EXPANSION_BREAKOUT_CONFIRMATION_DIAGNOSTICS",
+  "model_fits_executed": 0,
+  "uses_frozen_v4a_oos_predictions": true,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "oos_rows": 39334,
+  "python_version": "3.11.9",
+  "pandas_version": "3.0.5",
+  "numpy_version": "2.4.6",
+  "dataset_v4a": "dataset_v4a.csv",
+  "v4a_predictions": "oos_predictions_v4a.csv",
+  "m1_file": "EURUSD_M1_2016_2023.csv",
+  "results_directory": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260912_180503_7c6fb3c0"
+}

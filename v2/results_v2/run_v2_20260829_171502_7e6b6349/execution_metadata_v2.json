@@ -1,0 +1,13 @@
+{
+    "run_id": "7e6b6349-e43c-46ff-80a9-5d3f3363baa2",
+    "started_at": "2026-08-29T17:15:02.733113+00:00",
+    "finished_at": "2026-08-29T17:17:55.866122+00:00",
+    "experiments_executed": 93,
+    "model_fits_executed": 288,
+    "test_executions": 0,
+    "python_version": "3.11.9",
+    "pandas_version": "3.0.5",
+    "numpy_version": "2.4.6",
+    "xgboost_version": "3.2.0",
+    "results_directory": "results_v2\\run_v2_20260829_171502_7e6b6349"
+}

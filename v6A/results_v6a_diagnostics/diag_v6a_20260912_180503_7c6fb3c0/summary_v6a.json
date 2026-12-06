@@ -1,0 +1,73 @@
+{
+  "run_id": "7c6fb3c0-1251-4cf1-b570-4f3ca4232c3b",
+  "stage": "V6A_EXPANSION_BREAKOUT_CONFIRMATION_DIAGNOSTICS",
+  "eligible_for_v6b": false,
+  "protocol": {
+    "expansion_selection": "max(V4A TRAIN percentile UP, DOWN) >= 0.9",
+    "breakout_levels": "signal H1 high/low",
+    "confirmation_minutes": 120,
+    "horizon_minutes_from_signal_close": 600,
+    "entry": "next available M1 open after breakout minute",
+    "same_m1_upper_lower_break": "AMBIGUOUS / excluded",
+    "first_passage_diagnostic_atr": 1.0,
+    "model_fits_v6a": 0,
+    "economic_backtest": false
+  },
+  "metrics": {
+    "all_oos": {
+      "scope": "ALL_OOS",
+      "signal_rows": 39334,
+      "confirmed_rows": 0,
+      "confirmation_rate": 0.0,
+      "ambiguous_same_m1_rows": 0,
+      "mean_breakout_delay_minutes": null,
+      "mean_post_mfe_atr": null,
+      "median_post_mfe_atr": null,
+      "mean_post_mae_atr": null,
+      "median_post_mae_atr": null,
+      "mean_post_edge_atr": null,
+      "median_post_edge_atr": null,
+      "dominance_rate": null,
+      "mean_final_return_atr": null,
+      "first_1atr_resolved_rows": 0,
+      "first_1atr_success_rate": null
+    },
+    "high_expansion": {
+      "scope": "HIGH_EXPANSION_Q90",
+      "signal_rows": 6060,
+      "confirmed_rows": 0,
+      "confirmation_rate": 0.0,
+      "ambiguous_same_m1_rows": 0,
+      "mean_breakout_delay_minutes": null,
+      "mean_post_mfe_atr": null,
+      "median_post_mfe_atr": null,
+      "mean_post_mae_atr": null,
+      "median_post_mae_atr": null,
+      "mean_post_edge_atr": null,
+      "median_post_edge_atr": null,
+      "dominance_rate": null,
+      "mean_final_return_atr": null,
+      "first_1atr_resolved_rows": 0,
+      "first_1atr_success_rate": null
+    },
+    "mfe_lift_high_expansion_vs_all": null,
+    "positive_mean_edge_windows": 0,
+    "total_wf_windows": 7
+  },
+  "hard_filters": {
+    "min_selected_confirmed_rows": 1000,
+    "min_selected_mean_edge_atr": 0.2,
+    "min_selected_dominance_rate": 0.55,
+    "min_positive_edge_windows": 5,
+    "min_selected_mfe_lift_vs_all": 1.1
+  },
+  "rejection_reasons": [
+    "MIN_SELECTED_CONFIRMED_ROWS",
+    "MIN_SELECTED_MEAN_EDGE_ATR",
+    "MIN_SELECTED_DOMINANCE_RATE",
+    "MIN_POSITIVE_EDGE_WINDOWS",
+    "MIN_SELECTED_MFE_LIFT_VS_ALL"
+  ],
+  "validation_2024_executed": false,
+  "test_2025_2026_executed": false
+}

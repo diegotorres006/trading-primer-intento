@@ -1,0 +1,31 @@
+{
+  "run_id": "bbad622f-7390-43e7-ac9c-4fea740d4ea4",
+  "started_at": "2026-09-12T17:49:27.530167+00:00",
+  "finished_at": "2026-09-12T17:49:36.946321+00:00",
+  "stage": "V5B_M1_INTRABAR_MICROSTRUCTURE",
+  "model_fits_executed": 7,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "underlying_models": 1,
+  "feature_count": 158,
+  "feature_groups": {
+    "h1_base": 57,
+    "h4": 16,
+    "d1": 18,
+    "session": 17,
+    "m1_micro": 50
+  },
+  "only_methodological_change_vs_v5a": "features: V5A 108 features -> V5A + 50 causal M1 intrabar microstructure features",
+  "target": "target_directional_bias_10_atr",
+  "target_definition": "target_up_excursion_10_atr - target_down_excursion_10_atr",
+  "horizon_bars": 10,
+  "entry_reference": "open[t+1] inherited from V4A",
+  "m1_feature_window": "M1 bars inside current H1 signal bar t only: [timestamp[t], timestamp[t]+1h)",
+  "normalization": "ATR[t] where price-scale normalization is needed",
+  "hyperparameter_search": false,
+  "threshold_search": false,
+  "costs_applied": false,
+  "stops_or_targets_applied": false,
+  "results_directory": "C:\\cTraderLogs\\v5B\\results_v5b_diagnostics\\diag_v5b_20260912_174927_bbad622f"
+}

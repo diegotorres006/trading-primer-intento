@@ -1,0 +1,31 @@
+{
+  "record_type": "PROTOCOL_REVISION_NOT_DIAGNOSTIC",
+  "recorded_at_utc": "2026-09-13T15:48:31.753455+00:00",
+  "revision": "V7A-PROPOSAL-02",
+  "parent_protocol_sha256": "a529e951104d2be494be9a0ab3a68c3c484a1f62d543a4c8d014c8c8fe636552",
+  "protocol_sha256": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+  "config_sha256": "00c6aea50a05a46de005d38e5992d0e1f95921c5bfa2a4ed26e6f459edf4d10b",
+  "feature_schema_sha256": "c361de172cff5adae4ed236a9bce8ffdd1bc7e94ffce11cff6bbc8956ab2e238",
+  "status": "PENDING_EXPLICIT_EXECUTION_AUTHORIZATION",
+  "config_proposal01_existed": false,
+  "changes": [
+    "G8 high-expansion yearly consistency only",
+    "archived-only V4A provenance and source fold metadata",
+    "descriptive simple five-year macro means"
+  ],
+  "checks": [
+    "Antecedent, target, complete feature section and complete model section identical to PROPOSAL-01",
+    "All five WF definitions, purge and operating minima unchanged",
+    "G1-G7 unchanged word for word",
+    "Quality q90 ECDF, ties, bins and original primary metrics unchanged",
+    "Primary population and eligibility unchanged",
+    "Frozen input SHA256 values match already recorded V6A/V4A lineage; no CSV data analysis performed",
+    "Configuration and 21-feature schema generated directly from current protocol; no V7A runner invoked or created"
+  ],
+  "v7a_datasets_built": 0,
+  "v7a_model_fits": 0,
+  "v7a_diagnostic_executions": 0,
+  "v4a_model_executions": 0,
+  "validation_executions": 0,
+  "test_executions": 0
+}

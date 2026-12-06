@@ -1,0 +1,19 @@
+{
+  "decision_date": "2026-09-13",
+  "authority": "Explicit user instruction",
+  "run_id": "a7d65462-d58b-45f1-ab23-edf8a60df37b",
+  "status": "OFFICIALLY_REJECTED_FOR_ECONOMIC_V6B",
+  "official_findings_rounded": {
+    "confirmed_high_expansion": 5875,
+    "mean_post_breakout_edge_atr": -0.07049,
+    "dominance_percent": 48.70,
+    "positive_wf": "3/7",
+    "mfe_lift_high_expansion_vs_baseline": 1.5607
+  },
+  "interpretation": "V4A continues to identify expansion regimes; the first H1 high/low breakout does not provide exploitable direction under the frozen V6A criteria.",
+  "v6a_threshold_changes_permitted": false,
+  "retrospective_rescue_permitted": false,
+  "v7a_scope": "New DEVELOPMENT-only breakout quality/continuation hypothesis; design and proposal only pending explicit execution authorization.",
+  "validation_execution_authorized": false,
+  "test_execution_authorized": false
+}

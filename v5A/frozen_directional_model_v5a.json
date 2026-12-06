@@ -1,0 +1,36 @@
+{
+  "stage": "V5A_MULTI_TIMEFRAME_DIRECTIONAL_FEATURES",
+  "experimental_change": "features only",
+  "frozen_from_v4b": {
+    "target": "target_directional_bias_10_atr",
+    "target_definition": "target_up_excursion_10_atr - target_down_excursion_10_atr",
+    "horizon_bars": 10,
+    "model": {
+      "learning_rate": 0.01,
+      "max_depth": 3,
+      "n_estimators": 200,
+      "subsample": 0.8,
+      "objective": "reg:squarederror"
+    },
+    "hard_filters": {
+      "min_oos_rows": 30000,
+      "min_spearman": 0.10,
+      "min_pearson": 0.10,
+      "min_positive_spearman_windows": 5,
+      "min_top_decile_actual_bias_atr": 0.50,
+      "max_bottom_decile_actual_bias_atr": -0.50,
+      "min_top_bottom_spread_atr": 1.00,
+      "min_bin_monotonicity": 0.70
+    }
+  },
+  "new_information": [
+    "completed H4 context",
+    "completed D1 context",
+    "causal UTC day/week open structure",
+    "causal Asian/London/New York session structure"
+  ],
+  "hyperparameter_search": false,
+  "threshold_search": false,
+  "validation_2024_allowed": false,
+  "test_2025_2026_allowed": false
+}

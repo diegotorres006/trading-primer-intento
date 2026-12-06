@@ -1,0 +1,77 @@
+{
+  "source_dataset": "dataset_v3.csv",
+  "output_dataset": "dataset_v3c.csv",
+  "rows_total": 65877,
+  "columns_total": 169,
+  "first_timestamp": "2016-01-26 01:00:00+00:00",
+  "last_timestamp": "2026-08-25 18:00:00+00:00",
+  "horizon_bars": 10,
+  "sl_atr_multiplier": 1.5,
+  "tp_atr_multiplier": 4.0,
+  "spread_pips": 0.5,
+  "slippage_pips": 0.2,
+  "commission_mode": "NOTIONAL_RATE_PER_SIDE",
+  "commission_rate_per_side": 3.5e-05,
+  "target_definition": "realized net R for hypothetical signal at close[t], entry open[t+1], SL/TP/H10 exact V3B execution",
+  "development_period": {
+    "start": "2016-01-26 01:00:00",
+    "end": "2023-12-31 23:59:59",
+    "rows": 49404,
+    "audited_rows_after_boundary_purge": 49394
+  },
+  "development_realized_r": {
+    "LONG": {
+      "rows": 49394,
+      "mean_r": -0.08133482420030602,
+      "median_r": -0.4339923111935545,
+      "std_r": 1.1051279055751508,
+      "min_r": -4.029480995996815,
+      "max_r": 11.219104655707861,
+      "positive_rows": 19604,
+      "positive_rate": 0.3968903105640361,
+      "negative_rows": 29790,
+      "negative_rate": 0.6031096894359639,
+      "zero_rows": 0
+    },
+    "SHORT": {
+      "rows": 49394,
+      "mean_r": -0.09413114358042332,
+      "median_r": -0.4990370219878818,
+      "std_r": 1.1050093983089821,
+      "min_r": -2.2892203404219953,
+      "max_r": 3.9367866401009106,
+      "positive_rows": 18993,
+      "positive_rate": 0.38452038709154956,
+      "negative_rows": 30401,
+      "negative_rate": 0.6154796129084504,
+      "zero_rows": 0
+    }
+  },
+  "development_exit_reasons": {
+    "LONG": {
+      "SL": 22031,
+      "TIME_EXIT": 23484,
+      "TP": 3660,
+      "SL_AMBIGUOUS": 92,
+      "TP_GAP": 12,
+      "SL_GAP": 115
+    },
+    "SHORT": {
+      "SL": 22473,
+      "TIME_EXIT": 23042,
+      "TP": 3722,
+      "SL_AMBIGUOUS": 62,
+      "SL_GAP": 78,
+      "TP_GAP": 17
+    }
+  },
+  "v3_binary_target_consistency": {
+    "long_mismatches": 0,
+    "short_mismatches": 0
+  },
+  "final_unavailable_target_rows": {
+    "target_realized_r_long_10": 10,
+    "target_realized_r_short_10": 10
+  },
+  "validation_and_test_target_statistics_intentionally_hidden": true
+}

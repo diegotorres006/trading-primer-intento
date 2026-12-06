@@ -1,0 +1,22 @@
+{
+  "resumed_at_utc": "2026-09-14T17:01:08.248682+00:00",
+  "run_id": "e9eb3e22-a6a3-48b3-a496-0a0698c40a72",
+  "official_protocol_sha256": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+  "state_found": "Authorized run prepared; execution never started; zero audits/fits/output datasets",
+  "completed_modules": {
+    "features_v7a.py": "ddf083087ddccde45a27ed8575f5cc857bbedd76e5cd53c2a45d1505736cb7a0",
+    "lineage_v7a.py": "c79da7eeba3bcd003e423f453011a713f5e23d985698b97652c5d740a75caf75",
+    "metrics_v7a.py": "75301fb9cf3ddf0792cba9072277369a08fc23af656e9d6d08059fd40a6a7c46",
+    "run_diagnostics_v7a.py": "572ccdb0d2234955278d232380a761c06cc4013bad222221dcca689fb4c37496"
+  },
+  "ast_syntax": "PASS",
+  "prior_integration_corrections_present": [
+    "synthetic status PASSED accepted",
+    "lineage receives eligible consumed events"
+  ],
+  "protocol_rebuilt": false,
+  "criteria_changed": false,
+  "files_replaced": false,
+  "diagnostic_executions_before_resume": 0,
+  "model_fits_before_resume": 0
+}

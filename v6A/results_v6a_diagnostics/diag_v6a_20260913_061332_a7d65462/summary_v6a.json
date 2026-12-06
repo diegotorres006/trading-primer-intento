@@ -1,0 +1,71 @@
+{
+  "run_id": "a7d65462-d58b-45f1-ab23-edf8a60df37b",
+  "stage": "V6A_EXPANSION_BREAKOUT_CONFIRMATION_DIAGNOSTICS",
+  "eligible_for_v6b": false,
+  "protocol": {
+    "expansion_selection": "max(V4A TRAIN percentile UP, DOWN) >= 0.9",
+    "breakout_levels": "signal H1 high/low",
+    "confirmation_minutes": 120,
+    "horizon_minutes_from_signal_close": 600,
+    "entry": "next available M1 open after breakout minute",
+    "same_m1_upper_lower_break": "AMBIGUOUS / excluded",
+    "first_passage_diagnostic_atr": 1.0,
+    "model_fits_v6a": 0,
+    "economic_backtest": false
+  },
+  "metrics": {
+    "all_oos": {
+      "scope": "ALL_OOS",
+      "signal_rows": 39334,
+      "confirmed_rows": 36432,
+      "confirmation_rate": 0.9262215894645853,
+      "ambiguous_same_m1_rows": 43,
+      "mean_breakout_delay_minutes": 19.20048309178744,
+      "mean_post_mfe_atr": 1.729671924726057,
+      "median_post_mfe_atr": 1.2349103388099136,
+      "mean_post_mae_atr": 1.776622576215327,
+      "median_post_mae_atr": 1.2606855297507098,
+      "mean_post_edge_atr": -0.04695065148926968,
+      "median_post_edge_atr": -0.06688945679237907,
+      "dominance_rate": 0.4855072463768116,
+      "mean_final_return_atr": -0.02958639432240155,
+      "first_1atr_resolved_rows": 32398,
+      "first_1atr_success_rate": 0.487036236804741
+    },
+    "high_expansion": {
+      "scope": "HIGH_EXPANSION_Q90",
+      "signal_rows": 6060,
+      "confirmed_rows": 5875,
+      "confirmation_rate": 0.9694719471947195,
+      "ambiguous_same_m1_rows": 5,
+      "mean_breakout_delay_minutes": 16.621276595744682,
+      "mean_post_mfe_atr": 2.6995636588860488,
+      "median_post_mfe_atr": 2.0921014811706455,
+      "mean_post_mae_atr": 2.7700506834552474,
+      "median_post_mae_atr": 2.208348681596382,
+      "mean_post_edge_atr": -0.07048702456919836,
+      "median_post_edge_atr": -0.14302336979168095,
+      "dominance_rate": 0.4869787234042553,
+      "mean_final_return_atr": -0.07230906722526362,
+      "first_1atr_resolved_rows": 5850,
+      "first_1atr_success_rate": 0.4905982905982906
+    },
+    "mfe_lift_high_expansion_vs_all": 1.5607373978239265,
+    "positive_mean_edge_windows": 3,
+    "total_wf_windows": 7
+  },
+  "hard_filters": {
+    "min_selected_confirmed_rows": 1000,
+    "min_selected_mean_edge_atr": 0.2,
+    "min_selected_dominance_rate": 0.55,
+    "min_positive_edge_windows": 5,
+    "min_selected_mfe_lift_vs_all": 1.1
+  },
+  "rejection_reasons": [
+    "MIN_SELECTED_MEAN_EDGE_ATR",
+    "MIN_SELECTED_DOMINANCE_RATE",
+    "MIN_POSITIVE_EDGE_WINDOWS"
+  ],
+  "validation_2024_executed": false,
+  "test_2025_2026_executed": false
+}

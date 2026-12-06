@@ -1,0 +1,13 @@
+{
+    "run_id": "b8a25294-a59b-4b84-990b-a18c62d2058c",
+    "started_at": "2026-08-26T19:29:25.619936+00:00",
+    "finished_at": "2026-08-26T19:32:16.273867+00:00",
+    "experiments_executed": 15,
+    "test_executions": 0,
+    "python_version": "3.11.9",
+    "pandas_version": "3.0.5",
+    "numpy_version": "2.4.6",
+    "xgboost_version": "3.2.0",
+    "results_directory": "results\\run_20260826_192925_b8a25294",
+    "commission_interpretation": "NOTIONAL_RATE_PER_SIDE"
+}

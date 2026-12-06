@@ -1,0 +1,27 @@
+{
+  "stage": "V4B_DIRECT_DIRECTIONAL_BIAS_DIAGNOSTICS",
+  "model_policy": "frozen_before_official_run",
+  "target": "target_directional_bias_10_atr",
+  "target_definition": "target_up_excursion_10_atr - target_down_excursion_10_atr",
+  "model": {
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "n_estimators": 200,
+    "subsample": 0.8,
+    "objective": "reg:squarederror"
+  },
+  "hard_filters": {
+    "min_oos_rows": 30000,
+    "min_spearman": 0.10,
+    "min_pearson": 0.10,
+    "min_positive_spearman_windows": 5,
+    "min_top_decile_actual_bias_atr": 0.50,
+    "max_bottom_decile_actual_bias_atr": -0.50,
+    "min_top_bottom_spread_atr": 1.00,
+    "min_bin_monotonicity": 0.70
+  },
+  "hyperparameter_search": false,
+  "threshold_search": false,
+  "validation_2024_allowed": false,
+  "test_2025_2026_allowed": false
+}

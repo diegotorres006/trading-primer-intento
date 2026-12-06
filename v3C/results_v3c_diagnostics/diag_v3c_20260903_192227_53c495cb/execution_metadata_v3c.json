@@ -1,0 +1,15 @@
+{
+  "run_id": "53c495cb-70c0-4e77-9e70-b332bb707fbe",
+  "started_at": "2026-09-03T19:22:27.203725+00:00",
+  "finished_at": "2026-09-03T19:22:33.345699+00:00",
+  "stage": "V3C_EXPECTED_R_DIAGNOSTICS",
+  "model_fits_executed": 14,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "python_version": "3.11.9",
+  "pandas_version": "3.0.5",
+  "numpy_version": "2.4.6",
+  "xgboost_version": "3.2.0",
+  "results_directory": "C:\\cTraderLogs\\v3C\\results_v3c_diagnostics\\diag_v3c_20260903_192227_53c495cb"
+}

@@ -1,0 +1,81 @@
+--- V7A-PROPOSAL-01/FROZEN_PROTOCOL_V7A.md
++++ V7A-PROPOSAL-02/FROZEN_PROTOCOL_V7A.md
+@@ -2,7 +2,7 @@
+ 
+ **Estado: PROPUESTA CONGELADA PARA REVISIÓN DEL USUARIO. EJECUCIÓN NO AUTORIZADA.**
+ 
+-Revisión: V7A-PROPOSAL-01. Fecha: 2026-09-13. Este archivo, la configuración y sus hashes se guardan antes de construir el dataset de features, entrenar o evaluar V7A. No se han observado resultados V7A. El usuario debe revisar los criterios y autorizar explícitamente la ejecución. Cualquier cambio solicitado antes de ejecutar se documentará como otra revisión, preservando esta propuesta y su hash. Después de observar resultados no se modificará ningún criterio de esta revisión.
++Revisión: V7A-PROPOSAL-02. Fecha: 2026-09-13. Aprobación conceptual recibida; ejecución todavía no autorizada. Esta revisión incorpora únicamente los tres cambios solicitados: gate adicional de consistencia high-expansion, linaje V4A inequívocamente limitado al archivo OOS existente y macro-promedios anuales descriptivos. Este archivo, la configuración y sus hashes se guardan antes de construir el dataset de features, entrenar o evaluar V7A. No se han observado resultados V7A. El usuario debe revisar los criterios y autorizar explícitamente la ejecución. Cualquier cambio solicitado antes de ejecutar se documentará como otra revisión, preservando esta propuesta y su hash. Después de observar resultados no se modificará ningún criterio de esta revisión.
+ 
+ ## 1. Antecedente cerrado e hipótesis nueva
+ 
+@@ -18,7 +18,7 @@
+ 
+ - `C:\cTraderLogs\v6A\results_v6a_diagnostics\diag_v6a_20260913_061332_a7d65462\breakout_events_v6a.csv` y sus summary/metadata para linaje.
+ - `C:\cTraderLogs\v6A\EURUSD_M1_2016_2023.csv`, columnas TimestampUTC/Open/High/Low/Close/TickVolume.
+-- Especificaciones y metadatos V4A ya archivados para auditar origen causal de sus scores; sin reentrenamiento ni recalibración.
++- Predicciones y percentiles OOS V4A ya archivados en `C:\cTraderLogs\v4A\results_v4a_diagnostics\diag_v4a_20260903_211402_bcd06e61\oos_predictions_v4a.csv`, junto con especificaciones y metadatos archivados para auditar su linaje; sin reentrenar, refitear, recalibrar o regenerar modelos/predicciones V4A.
+ 
+ No se necesita cargar el dataset H1 mixto de 2016–2026 para construir V7A. Los eventos ya contienen ATR, niveles, scores y percentiles necesarios. Todos los tiempos se normalizan a `datetime64[ns, UTC]`.
+ 
+@@ -33,7 +33,7 @@
+ 
+ Cada evento se identifica por timestamp H1 + confirmación + entrada; no agrupar, desduplicar señales distintas, equilibrar direcciones ni submuestrear según target. El solapamiento entre eventos permanece documentado.
+ 
+-**Subgrupo secundario fijo:** alta expansión V6A `max(train_percentile_up, train_percentile_down) >= 0.90`. Se informa con el mismo modelo y la misma selección de calidad; no recibe otro entrenamiento, threshold ni criterio alternativo. Un buen resultado de este subgrupo no rescata un fallo primario.
++**Subgrupo congelado con gate adicional de consistencia G8:** alta expansión V4A `max(train_percentile_up, train_percentile_down) >= 0.90`, idéntica a la selección high-expansion V6A. TRAIN y evaluación primaria siguen usando todos los breakouts confirmados elegibles. Dentro de este subgrupo se aplica la misma selección V7A q90, calculada respecto al TRAIN completo de su fold: no se reentrena ni se recalculan percentiles de calidad dentro del subgrupo. Para aprobar, su mean target q90 debe ser >0 y su uplift frente al baseline high-expansion debe ser >0 simultáneamente en al menos 4/5 años. No se añaden mínimos de magnitud, dominancia ni tamaño de muestra al subgrupo. G8 es obligatorio además de G1–G7; un buen resultado del subgrupo no rescata un fallo primario.
+ 
+ ## 3. Target y horizonte
+ 
+@@ -118,7 +118,11 @@
+ - No se añade embargo arbitrario: la purga por intervalos reales [entry,horizon_end) evita solapamiento de targets a través de la frontera. Historia de features anterior a S es lícita y disponible; solapamiento dentro de TRAIN u OOS se informa.
+ - Mínimos operativos previos a fit: >=3.000 eventos TRAIN y >=2.000 OOS en cada año, después de elegibilidad/purga. Si no hay cinco ventanas factibles, declarar INSUFFICIENT_DATA y detener, sin acortar años ni reducir mínimos.
+ 
+-Linaje base: los scores V4A son sus predicciones OOS congeladas, con percentiles calculados sobre su TRAIN. Sus modelos base pueden actualizarse dentro de un año V7A conforme a los siete folds históricos. Auditar disponibilidad del último label TRAIN de cada modelo base usando el cierre de la última barra H1 consumida por ese label, no un desplazamiento de diez horas. Debe preceder o igualar el cierre de la señal y la entrada V7A. No se reentrena V4A ni se reutilizan sus folds como evaluación V7A. Los labels realizados V4A no entran en X.
++Linaje V4A: **V7A solo puede consumir las predicciones y percentiles OOS V4A ya archivados para cada evento. Está prohibido reentrenar, refitear, recalibrar o regenerar modelos/predicciones V4A durante V7A.** Los valores UP/DOWN y sus percentiles se leen de los eventos V6A y se contrastan con el archivo OOS V4A de origen mediante timestamp de señal, target y fold. No se ejecuta ningún modelo V4A ni se vuelve a calcular ningún percentil V4A.
++
++Registrar por evento `v4a_source_run_id`, `v4a_source_fold` y SHA256 del archivo OOS V4A de origen. `v4a_source_fold` corresponde al campo `window` original V4A conservado en V6A; comprobar que UP y DOWN provienen del mismo fold del archivo fuente. El fold V7A se registra por separado. Estos identificadores son metadatos de auditoría, nunca features.
++
++Que distintos eventos procedan de distintos folds históricos V4A no implica actualización de modelos durante V7A: todos sus scores ya existen y permanecen inmutables. Auditar mediante los registros históricos la disponibilidad del último label TRAIN de cada fold de origen usando el cierre de la última barra H1 consumida por ese label, no un desplazamiento de diez horas. Debe preceder o igualar el cierre de la señal y la entrada V7A. Si no se puede acreditar el linaje o hay discrepancias con el archivo OOS, abortar sin reconstruir predicciones. No se reutilizan los folds V4A como evaluación V7A. Los labels realizados V4A no entran en X.
+ 
+ ## 7. Selección de calidad congelada y métricas
+ 
+@@ -135,7 +139,11 @@
+ - Baseline: todos los eventos OOS elegibles del mismo año; pooled baseline=todos los OOS elegibles de los cinco años. Uplift absoluto=mean(target q90)−mean(target baseline), en ATR. No ratio de edge con baseline cercano a cero/negativo.
+ - Estabilidad: años con Spearman>0; años en que mean(target q90)>0 **y** uplift q90>0 simultáneamente.
+ 
+-Descriptivas sin poder de aprobación alternativo: Pearson, MAE/RMSE/R², MAE/RMSE de predictor constante igual a media y_TRAIN de su fold, media/mediana/p10/p90 del target, mean MFE y MAE q90, retorno final V6A y primer paso +/-1ATR, q10 y spread q90−q10, deciles/monotonía, importancia gain por feature/fold, resultados LONG/SHORT y subgrupo high-expansion fijo. Ninguna cambia la selección, el modelo o el dictamen. No se realizan tests iid ni se presentan los eventos solapados como trades independientes.
++Consistencia high-expansion G8: para cada año y, sea H_y el conjunto de todos los OOS elegibles de alta expansión V4A y QH_y su intersección con la selección de calidad V7A q90. `edge_q90_high_expansion_y = mean(target en QH_y)` y `uplift_high_expansion_y = mean(target en QH_y) − mean(target en H_y)`. El baseline incluye a todos los high-expansion elegibles del año, no solo los no seleccionados. El año cuenta para G8 únicamente si ambas métricas son finitas y estrictamente >0. Un año sin baseline o sin selección q90 en el subgrupo no cuenta como positivo; el denominador permanece en cinco años, sin añadir otro umbral de muestra.
++
++**Macro-promedios descriptivos adicionales de la población primaria:** `macro_mean_edge_q90_atr = (1/5) × Σ_y mean(target q90 del año y)` y `macro_uplift_q90_atr = (1/5) × Σ_y [mean(target q90 del año y) − mean(target baseline del año y)]`, para y=2019,2020,2021,2022,2023. Cada año pesa exactamente 1/5, independientemente del número de eventos. Se reportan junto a los agregados pooled existentes; no los sustituyen ni constituyen un criterio adicional de aprobación. Si alguna de las cinco medias necesarias no está definida, el macro-promedio correspondiente se registra como no definido; no se omiten años ni se redistribuyen sus pesos.
++
++Descriptivas sin poder de aprobación alternativo: Pearson, MAE/RMSE/R², MAE/RMSE de predictor constante igual a media y_TRAIN de su fold, media/mediana/p10/p90 del target, mean MFE y MAE q90, retorno final V6A y primer paso +/-1ATR, q10 y spread q90−q10, deciles/monotonía, importancia gain por feature/fold, resultados LONG/SHORT y macro-promedios indicados. Las métricas restantes del subgrupo high-expansion son descriptivas salvo la consistencia expresamente exigida por G8. Ninguna descriptiva cambia la selección, el modelo o el dictamen. No se realizan tests iid ni se presentan los eventos solapados como trades independientes.
+ 
+ ## 8. Criterios de aprobación propuestos — todos obligatorios
+ 
+@@ -148,10 +156,13 @@
+ | G5 | Mejora absoluta q90 frente a todos los elegibles OOS | >=+0,20 ATR |
+ | G6 | Estabilidad de ordenación | Spearman>0 en >=4/5 años |
+ | G7 | Estabilidad de continuación e incremento | mean target q90>0 y uplift q90>0 simultáneamente en >=4/5 años |
++| G8 | Consistencia en el subgrupo congelado V4A high-expansion >=q90 | mean target de la selección V7A q90>0 y uplift vs baseline high-expansion>0 simultáneamente en >=4/5 años; sin otros mínimos de magnitud, dominancia o muestra del subgrupo |
+ 
+ Justificación ex ante: G1 evita aprobar una cola mínima; G2/G6 requieren capacidad de ordenar y persistencia; G3/G4 requieren calidad favorable; G5 exige valor incremental sobre la población de breakouts, no solo una media de mercado; G7 impide que un solo año domine la conclusión. Los tamaños y valores son decisiones metodológicas propuestas ahora, sin evaluar V7A. Los 0,20 ATR y 55% preservan exigencia de calidad semejante a la etapa anterior, no son estimaciones de rentabilidad neta.
+ 
+-Evaluación con precisión completa, no cifras redondeadas. Cinco ventanas obligatorias. Una métrica requerida no finita, muestra insuficiente o fallo de auditoría nunca aprueba. Estados: APPROVED_DIAGNOSTIC si pasan todas las auditorías y G1–G7; REJECTED si una métrica válida falla; INSUFFICIENT_DATA si faltan ventanas/muestra; INVALID_RUN si falla integridad o causalidad. Ninguno habilita automáticamente otra etapa.
++G1–G7 permanecen sin cambios. G8 añade exclusivamente la consistencia solicitada dentro de high-expansion, sin modificar la población de TRAIN, la evaluación primaria, el modelo ni el q90 de calidad. Los macro-promedios son descriptivos y no añaden gates.
++
++Evaluación con precisión completa, no cifras redondeadas. Cinco ventanas obligatorias. Una métrica requerida no finita, muestra insuficiente o fallo de auditoría nunca aprueba. Para el conteo anual de G8 se aplica exactamente la regla de finitud y años positivos de la sección 7. Estados: APPROVED_DIAGNOSTIC si pasan todas las auditorías y G1–G8; REJECTED si una métrica válida falla; INSUFFICIENT_DATA si faltan ventanas/muestra; INVALID_RUN si falla integridad o causalidad. Ninguno habilita automáticamente otra etapa.
+ 
+ ## 9. Registro y controles de ejecución futura
+ 
+@@ -162,8 +173,8 @@
+ 1. Registrar autorización y SHA256 de la revisión aprobada; comprobar igualdad protocolo/config/features y hashes fuente. Guardar snapshot inmutable de código/config/protocolo, versión de librerías, seed, comando y timestamps UTC en carpeta nueva con UUID.
+ 2. Ejecutar únicamente auditoría causal y preparación DEVELOPMENT: linaje V4A, identidad de target V6A, columnas permitidas, entrada exacta, nanosegundos, cobertura pasada y rangos/purgas. Probar invariancia a mutaciones del futuro e inversión LONG/SHORT con datos sintéticos. Registrar todos los descartes por reglas previas, sin examinar rendimiento para cambiarlas.
+ 3. Construir una sola matriz con las 21 features; guardar SHA256, NaN por feature, timestamps máximos de fuente por evento y split manifest con pertenencia TRAIN/OOS y horizon_end. Abort si alguna X usa información posterior al instante permitido.
+-4. Correr exactamente cinco fits con la configuración aprobada; guardar cada modelo, predicciones TRAIN necesarias para reproducir ECDF y predicciones OOS con score/percentil/cohorte/event_id/target. Nunca sobrescribir un run; guardar hashes fuente antes y después.
++4. Correr exactamente cinco fits V7A con la configuración aprobada; guardar cada modelo, predicciones TRAIN necesarias para reproducir ECDF y predicciones OOS con score/percentil/cohorte/event_id/target y metadatos `v4a_source_run_id`, `v4a_source_fold`, SHA256 del OOS V4A y fold V7A separado. Cero fits, refits, recalibraciones o regeneraciones V4A. Nunca sobrescribir un run; guardar hashes fuente antes y después.
+ 5. Exportar `oos_predictions_v7a.csv`, `walk_forward_diagnostics_v7a.csv`, `quality_selection_diagnostics_v7a.csv`, `train_percentile_bins_v7a.csv`, `feature_importance_v7a.csv`, `data_audit_v7a.json`, `split_manifest_v7a.csv`, `summary_v7a.json`, `execution_metadata_v7a.json`, `analysis_system_v7a.log`, `manifest_sha256.json` y modelos por fold. Los archivos de preparación pertenecen al mismo run.
+-6. Recalcular G1–G7 automáticamente desde OOS y contrastar todos los agregados. Registrar dictamen y razón de cada filtro. La ejecución fallida o abortada también conserva carpeta, logs, configuración, error y hashes; nunca se elimina del historial.
++6. Recalcular G1–G8 automáticamente desde OOS y contrastar todos los agregados pooled y macro-promedios descriptivos. Guardar por año las métricas y el booleano de consistencia high-expansion de G8. Registrar dictamen y razón de cada filtro. La ejecución fallida o abortada también conserva carpeta, logs, configuración, error y hashes; nunca se elimina del historial.
+ 
+ No realizar búsquedas posteriores, modificar cohorts ni thresholds, borrar corridas negativas, iniciar una versión económica o tocar VALIDATION 2024 / TEST 2025–2026 sin una nueva instrucción explícita del usuario.

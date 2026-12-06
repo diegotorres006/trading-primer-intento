@@ -1,0 +1,62 @@
+[
+  {
+    "v7a_fold": 0,
+    "oos_year": 2019,
+    "S": "2019-01-01T00:00:00Z",
+    "E": "2020-01-01T00:00:00Z",
+    "train_rows": 7622,
+    "oos_rows": 5710,
+    "train_max_horizon": "2019-01-01T00:00:00+00:00",
+    "oos_max_horizon": "2020-01-01T00:00:00+00:00",
+    "purged_train_rows": 6,
+    "purged_oos_rows": 6
+  },
+  {
+    "v7a_fold": 1,
+    "oos_year": 2020,
+    "S": "2020-01-01T00:00:00Z",
+    "E": "2021-01-01T00:00:00Z",
+    "train_rows": 13338,
+    "oos_rows": 5757,
+    "train_max_horizon": "2020-01-01T00:00:00+00:00",
+    "oos_max_horizon": "2021-01-01T00:00:00+00:00",
+    "purged_train_rows": 6,
+    "purged_oos_rows": 7
+  },
+  {
+    "v7a_fold": 2,
+    "oos_year": 2021,
+    "S": "2021-01-01T00:00:00Z",
+    "E": "2022-01-01T00:00:00Z",
+    "train_rows": 19101,
+    "oos_rows": 5780,
+    "train_max_horizon": "2021-01-01T00:00:00+00:00",
+    "oos_max_horizon": "2022-01-01T00:00:00+00:00",
+    "purged_train_rows": 7,
+    "purged_oos_rows": 5
+  },
+  {
+    "v7a_fold": 3,
+    "oos_year": 2022,
+    "S": "2022-01-01T00:00:00Z",
+    "E": "2023-01-01T00:00:00Z",
+    "train_rows": 24888,
+    "oos_rows": 5685,
+    "train_max_horizon": "2022-01-01T00:00:00+00:00",
+    "oos_max_horizon": "2022-12-31T05:00:00+00:00",
+    "purged_train_rows": 5,
+    "purged_oos_rows": 0
+  },
+  {
+    "v7a_fold": 4,
+    "oos_year": 2023,
+    "S": "2023-01-01T00:00:00Z",
+    "E": "2024-01-01T00:00:00Z",
+    "train_rows": 30578,
+    "oos_rows": 5692,
+    "train_max_horizon": "2022-12-31T05:00:00+00:00",
+    "oos_max_horizon": "2023-12-29T22:00:00+00:00",
+    "purged_train_rows": 0,
+    "purged_oos_rows": 0
+  }
+]

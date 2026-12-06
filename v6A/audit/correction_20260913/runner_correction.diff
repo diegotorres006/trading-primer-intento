@@ -1,0 +1,87 @@
+--- run_diagnostics_v6a.before.py
++++ run_diagnostics_v6a.py
+@@ -16,6 +16,7 @@
+     M1_CANDIDATES,
+     RESULTS_ROOT,
+     EXPECTED_V4A_ROWS,
++    EXPECTED_DEVELOPMENT_ROWS,
+     EXPECTED_OOS_ROWS_PER_TARGET,
+     EXPECTED_WINDOWS,
+     EXPECTED_V3_LONG_POSITIVES,
+@@ -66,7 +67,10 @@
+     logger.info("Leyendo M1 completo (solo Timestamp/OHLC): %s", path.name)
+     df = pd.read_csv(path, usecols=usecols)
+     df = df.rename(columns={cmap[x]: x for x in required_lower})
+-    df["timestamputc"] = pd.to_datetime(df["timestamputc"], utc=True, errors="coerce")
++    # pandas 3 may infer microseconds; the engine uses Timestamp.value (ns).
++    df["timestamputc"] = pd.to_datetime(
++        df["timestamputc"], utc=True, errors="coerce"
++    ).astype("datetime64[ns, UTC]")
+     for c in ["open", "high", "low", "close"]:
+         df[c] = pd.to_numeric(df[c], errors="coerce")
+     df = df.dropna(subset=["timestamputc", "open", "high", "low", "close"])
+@@ -77,6 +81,11 @@
+         raise ValueError("M1 vacio despues de limpiar.")
+     if np.any(np.diff(ts_ns) <= 0):
+         raise ValueError("M1 timestamps no son estrictamente crecientes.")
++    if ts_ns[0] < pd.Timestamp("2016-01-01", tz="UTC").value or ts_ns[-1] >= pd.Timestamp("2024-01-01", tz="UTC").value:
++        raise ValueError("M1 fuera de DEVELOPMENT 2016-2023. Abortando.")
++    if int(ts_ns[0]) != df["timestamputc"].iloc[0].value:
++        raise ValueError("M1 integer timestamps no coinciden con nanosegundos.")
++    logger.info("Timestamp unit audit OK | M1=%s | engine=ns", df["timestamputc"].dtype)
+ 
+     logger.info(
+         "M1 cargado | rows=%d | first=%s | last=%s",
+@@ -107,9 +116,16 @@
+     if missing_h1:
+         raise ValueError(f"dataset_v4a columnas faltantes: {missing_h1}")
+ 
+-    h1["timestamp_utc"] = pd.to_datetime(h1["timestamp_utc"], utc=True, errors="coerce")
+-    development_mask = h1["timestamp_utc"] < pd.Timestamp("2024-01-01", tz="UTC")
++    h1["timestamp_utc"] = pd.to_datetime(
++        h1["timestamp_utc"], utc=True, errors="coerce"
++    ).astype("datetime64[ns, UTC]")
++    development_mask = (
++        (h1["timestamp_utc"] >= pd.Timestamp("2016-01-01", tz="UTC"))
++        & (h1["timestamp_utc"] < pd.Timestamp("2024-01-01", tz="UTC"))
++    )
+     development = h1.loc[development_mask]
++    if len(development) != EXPECTED_DEVELOPMENT_ROWS:
++        raise ValueError(f"DEVELOPMENT filas inesperadas: {len(development)} != {EXPECTED_DEVELOPMENT_ROWS}")
+     long_pos = int(pd.to_numeric(development["target_tp_before_sl_long_10"], errors="coerce").fillna(0).sum())
+     short_pos = int(pd.to_numeric(development["target_tp_before_sl_short_10"], errors="coerce").fillna(0).sum())
+     if long_pos != EXPECTED_V3_LONG_POSITIVES or short_pos != EXPECTED_V3_SHORT_POSITIVES:
+@@ -127,7 +143,11 @@
+     if missing_pred:
+         raise ValueError(f"oos_predictions_v4a columnas faltantes: {missing_pred}")
+ 
+-    preds["timestamp_utc"] = pd.to_datetime(preds["timestamp_utc"], utc=True, errors="coerce")
++    preds["timestamp_utc"] = pd.to_datetime(
++        preds["timestamp_utc"], utc=True, errors="coerce"
++    ).astype("datetime64[ns, UTC]")
++    if preds["timestamp_utc"].isna().any() or (preds["timestamp_utc"] < pd.Timestamp("2016-01-01", tz="UTC")).any():
++        raise ValueError("Predicciones con timestamps invalidos o anteriores a DEVELOPMENT.")
+     preds["window"] = pd.to_numeric(preds["window"], errors="raise").astype(int)
+     for c in ["predicted_excursion_atr", "realized_excursion_atr", "train_percentile"]:
+         preds[c] = pd.to_numeric(preds[c], errors="coerce")
+@@ -164,7 +184,7 @@
+     if len(base) != EXPECTED_OOS_ROWS_PER_TARGET:
+         raise ValueError(f"Merge UP/DOWN produjo {len(base)} filas; esperado {EXPECTED_OOS_ROWS_PER_TARGET}")
+ 
+-    h1_small = h1[[
++    h1_small = development[[
+         "timestamp_utc", "high", "low", "atr_14",
+         "target_up_excursion_10_atr", "target_down_excursion_10_atr",
+     ]].copy()
+@@ -183,6 +203,11 @@
+     base["high_expansion"] = base["expansion_train_percentile"] >= EXPANSION_TRAIN_PERCENTILE_THRESHOLD
+     base["realized_original_bias_atr"] = base["realized_up_atr"] - base["realized_down_atr"]
+ 
++    logger.info(
++        "DEVELOPMENT audit OK | H1 rows=%d | OOS first=%s | OOS last=%s | H1=%s | predictions=%s",
++        len(development), base["timestamp_utc"].min(), base["timestamp_utc"].max(),
++        h1["timestamp_utc"].dtype, preds["timestamp_utc"].dtype,
++    )
+     logger.info(
+         "V4A audit OK | rows=%d | LONG=%d | SHORT=%d | label_err_up=%.3g | label_err_down=%.3g",
+         len(base), long_pos, short_pos, err_up, err_down,

@@ -1,0 +1,85 @@
+{
+  "run_id": "e880d276-485a-4365-94a7-a8007df9c929",
+  "stage": "V3B_DEVELOPMENT_ECONOMIC_BACKTEST",
+  "development_only": true,
+  "validation_2024_executed": false,
+  "test_2025_2026_executed": false,
+  "selection_rule": "score >= TRAIN q90; conflict -> higher empirical TRAIN percentile",
+  "selection_quantile": 0.9,
+  "long_model": {
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "short_model": {
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "n_estimators": 100,
+    "subsample": 0.8
+  },
+  "risk_per_trade_percent": 1.0,
+  "metrics": {
+    "total_trades": 1638,
+    "long_trades": 838,
+    "short_trades": 800,
+    "winning_trades": 549,
+    "losing_trades": 1089,
+    "win_rate": 0.33516483516483514,
+    "gross_profit": 57628.47317076534,
+    "gross_loss": -64535.29290012723,
+    "profit_factor": 0.8929760845735889,
+    "expectancy": -4.2166176613931,
+    "expectancy_r": -0.06228992075371407,
+    "sum_realized_r": -102.03089019458365,
+    "net_profit": -6906.819729361898,
+    "max_drawdown": 0.7681745912479536,
+    "sharpe_ratio": -0.8451411198575439,
+    "average_trade": -4.2166176613931,
+    "initial_equity": 10000.0,
+    "final_equity": 3093.1802706380968
+  },
+  "cagr": -0.1691933413244141,
+  "positive_wf_windows": 2,
+  "total_wf_windows": 7,
+  "positive_wf_window_ratio": 0.2857142857142857,
+  "long_only_metrics": {
+    "trades": 838,
+    "win_rate": 0.32577565632458233,
+    "profit_factor": 0.807252776139736,
+    "expectancy_r": -0.10140064437483642,
+    "net_profit": -6646.995668700165
+  },
+  "short_only_metrics": {
+    "trades": 800,
+    "win_rate": 0.345,
+    "profit_factor": 0.9913535322007724,
+    "expectancy_r": -0.02132143776058838,
+    "net_profit": -259.8240606617338
+  },
+  "monthly": {
+    "months": 77,
+    "mean_return": -0.013224978359227558,
+    "median_return": -0.006699991460583643,
+    "positive_month_ratio": 0.45454545454545453,
+    "months_ge_2pct_ratio": 0.2597402597402597,
+    "best_month": 0.1426497834723488,
+    "worst_month": -0.161199874989995
+  },
+  "hard_filters": {
+    "min_trades": 100,
+    "min_profit_factor": 1.2,
+    "min_sharpe": 1.0,
+    "min_expectancy_r": 0.05,
+    "max_drawdown": 0.15,
+    "min_positive_wf_window_ratio": 0.55
+  },
+  "passed_stage_b": false,
+  "rejection_reasons": [
+    "MIN_PROFIT_FACTOR",
+    "MIN_SHARPE",
+    "MIN_EXPECTANCY_R",
+    "MAX_DRAWDOWN",
+    "MIN_POSITIVE_WF_WINDOW_RATIO"
+  ]
+}

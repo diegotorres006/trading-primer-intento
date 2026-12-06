@@ -1,0 +1,125 @@
+{
+    "source_dataset": "dataset_v2.csv",
+    "output_dataset": "dataset_v3.csv",
+    "rows_total": 65877,
+    "columns_total": 165,
+    "first_timestamp": "2016-01-26 01:00:00+00:00",
+    "last_timestamp": "2026-08-25 18:00:00+00:00",
+    "horizon_bars": 10,
+    "sl_atr_multiplier": 1.5,
+    "tp_atr_multiplier": 4.0,
+    "features": [
+        "body_ratio",
+        "close_position_in_range",
+        "open_position_in_range",
+        "bullish",
+        "bearish",
+        "doji",
+        "upper_wick_ratio",
+        "lower_wick_ratio",
+        "return_1_pct",
+        "return_5_pct",
+        "return_10_pct",
+        "return_20_pct",
+        "rsi_14",
+        "macd_atr",
+        "macd_hist_atr",
+        "atr_ratio_252",
+        "rolling_std_20",
+        "close_vs_ema20_atr",
+        "close_vs_ema50_atr",
+        "close_vs_ema100_atr",
+        "close_vs_ema200_atr",
+        "ema20_vs_ema50_atr",
+        "ema50_vs_ema100_atr",
+        "ema100_vs_ema200_atr",
+        "distance_from_previous_high_atr",
+        "distance_from_previous_low_atr",
+        "distance_to_high_5_atr",
+        "distance_to_low_5_atr",
+        "distance_to_high_10_atr",
+        "distance_to_low_10_atr",
+        "distance_to_high_20_atr",
+        "distance_to_low_20_atr",
+        "distance_to_high_50_atr",
+        "distance_to_low_50_atr",
+        "breakout_high_5",
+        "breakout_low_5",
+        "breakout_high_10",
+        "breakout_low_10",
+        "breakout_high_20",
+        "breakout_low_20",
+        "breakout_high_50",
+        "breakout_low_50",
+        "position_in_range_10",
+        "position_in_range_20",
+        "position_in_range_50",
+        "position_in_range_100",
+        "hour_sin",
+        "hour_cos",
+        "asian_session",
+        "london_session",
+        "new_york_session",
+        "regime_uptrend",
+        "regime_downtrend",
+        "regime_range",
+        "regime_high_vol",
+        "regime_low_vol",
+        "regime_normal_vol"
+    ],
+    "development_period": {
+        "start": "2016-01-26 01:00:00",
+        "end": "2023-12-31 23:59:59",
+        "rows": 49404,
+        "audited_rows_after_boundary_purge": 49394
+    },
+    "development_target_distribution": {
+        "target_tp_before_sl_long_10": {
+            "valid_rows": 49394,
+            "positive_rows": 3672,
+            "negative_rows": 45722,
+            "positive_rate": 0.07434101307851156
+        },
+        "target_tp_before_sl_short_10": {
+            "valid_rows": 49394,
+            "positive_rows": 3739,
+            "negative_rows": 45655,
+            "positive_rate": 0.07569745313195934
+        }
+    },
+    "development_barrier_outcomes": {
+        "long": {
+            "TP": 3672,
+            "SL": 22238,
+            "NONE": 23484
+        },
+        "short": {
+            "TP": 3739,
+            "SL": 22613,
+            "NONE": 23042
+        }
+    },
+    "development_exit_reason_counts": {
+        "long": {
+            "SL": 22031,
+            "NO_BARRIER": 23484,
+            "TP": 3660,
+            "SL_AMBIGUOUS": 92,
+            "TP_GAP": 12,
+            "SL_GAP": 115
+        },
+        "short": {
+            "SL": 22473,
+            "NO_BARRIER": 23042,
+            "TP": 3722,
+            "SL_AMBIGUOUS": 62,
+            "SL_GAP": 78,
+            "TP_GAP": 17
+        }
+    },
+    "final_unavailable_target_rows": {
+        "target_tp_before_sl_long_10": 10,
+        "target_tp_before_sl_short_10": 10
+    },
+    "validation_and_test_target_statistics_intentionally_hidden": true
+}

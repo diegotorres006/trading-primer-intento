@@ -1,0 +1,75 @@
+{
+  "UP_EXCURSION": {
+    "equivalent_targets": [
+      "target_mfe_long_10_atr",
+      "target_mae_short_10_atr"
+    ],
+    "model_result": {
+      "eligible": true,
+      "params": {
+        "learning_rate": 0.01,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "subsample": 0.8
+      },
+      "metrics": {
+        "rows": 39334,
+        "mean_excursion_atr": 1.7672791921779107,
+        "median_excursion_atr": 1.29749151736975,
+        "predicted_mean_atr": 1.8445882055600258,
+        "spearman": 0.3100280321733645,
+        "pearson": 0.32595601199973717,
+        "mae_atr": 1.151128990833224,
+        "rmse_atr": 1.5903467234115083,
+        "train_q90_rows": 4475,
+        "train_q90_mean_atr": 2.706561726062959,
+        "train_q90_lift": 1.5314850862514378,
+        "train_q10_rows": 3936,
+        "train_q10_mean_atr": 0.9763804438659508,
+        "top_bottom_spread_atr": 1.730181282197008,
+        "bin_monotonicity": 0.9999999999999999
+      },
+      "positive_spearman_windows": 7,
+      "top_above_base_windows": 7,
+      "total_wf_windows": 7,
+      "rejection_reasons": []
+    }
+  },
+  "DOWN_EXCURSION": {
+    "equivalent_targets": [
+      "target_mfe_short_10_atr",
+      "target_mae_long_10_atr"
+    ],
+    "model_result": {
+      "eligible": true,
+      "params": {
+        "learning_rate": 0.01,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "subsample": 0.8
+      },
+      "metrics": {
+        "rows": 39334,
+        "mean_excursion_atr": 1.791334338575717,
+        "median_excursion_atr": 1.2867745211075015,
+        "predicted_mean_atr": 1.7500213948625163,
+        "spearman": 0.3863726286327834,
+        "pearson": 0.38369831944830185,
+        "mae_atr": 1.1352592993532127,
+        "rmse_atr": 1.6158967139962594,
+        "train_q90_rows": 3940,
+        "train_q90_mean_atr": 2.9613806400660323,
+        "train_q90_lift": 1.6531702520818166,
+        "train_q10_rows": 4106,
+        "train_q10_mean_atr": 0.8940560284129069,
+        "top_bottom_spread_atr": 2.0673246116531256,
+        "bin_monotonicity": 0.9999999999999999
+      },
+      "positive_spearman_windows": 7,
+      "top_above_base_windows": 7,
+      "total_wf_windows": 7,
+      "rejection_reasons": []
+    }
+  },
+  "note": "Sin costes/SL/TP, MFE_LONG=MAE_SHORT=UP y MFE_SHORT=MAE_LONG=DOWN por identidad algebraica."
+}

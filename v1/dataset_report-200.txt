@@ -1,0 +1,183 @@
+REPORTE DE LIMPIEZA DE DATASET
+==============================
+
+Filas originales: 66077
+Filas eliminadas (historial 200 velas): 200
+Filas finales: 65877
+Columnas: 149
+Nuevo rango temporal: 2016-01-26 01:00:00+00:00 a 2026-08-25 18:00:00+00:00
+Filas duplicadas: 0
+Timestamps duplicados: 0
+Velas con OHLC invalido: 0
+Valores infinitos totales detectados y convertidos a NaN: 0
+
+CONFIRMACION DE INTEGRIDAD:
+- Todas las features utilizan solo informacion historica.
+- Las primeras 200 filas se eliminaron despues del calculo de features.
+- Los targets futuros no se utilizaron para calcular ninguna feature.
+
+CANTIDAD DE NaN POR COLUMNA:
+real_volume: 65877
+spread: 65877
+future_return_1: 1
+future_return_3: 3
+future_return_5: 5
+future_return_10: 10
+future_return_20: 20
+future_max_return_5: 5
+future_min_return_5: 5
+future_max_return_10: 10
+future_min_return_10: 10
+future_max_return_20: 20
+future_min_return_20: 20
+
+TIPOS DE DATOS:
+row_index: int64
+symbol: str
+timeframe: str
+timestamp_utc: datetime64[us, UTC]
+year: int64
+month: int64
+day: int64
+day_of_week: int64
+hour_utc: int64
+minute_utc: int64
+week_of_year: int64
+day_of_year: int64
+is_monday: int64
+is_tuesday: int64
+is_wednesday: int64
+is_thursday: int64
+is_friday: int64
+is_weekend: int64
+hour_sin: float64
+hour_cos: float64
+asian_session: int64
+london_session: int64
+new_york_session: int64
+open: float64
+high: float64
+low: float64
+close: float64
+tick_volume: int64
+real_volume: float64
+spread: float64
+pip_size: float64
+candle_range: float64
+candle_range_pips: float64
+body: float64
+body_abs: float64
+body_pips: float64
+body_ratio: float64
+upper_wick: float64
+upper_wick_pips: float64
+lower_wick: float64
+lower_wick_pips: float64
+close_position_in_range: float64
+open_position_in_range: float64
+bullish: int64
+bearish: int64
+doji: int64
+upper_wick_ratio: float64
+lower_wick_ratio: float64
+return_1: float64
+return_2: float64
+return_3: float64
+return_5: float64
+return_10: float64
+return_20: float64
+return_1_pct: float64
+return_5_pct: float64
+return_10_pct: float64
+return_20_pct: float64
+sma_5: float64
+sma_10: float64
+sma_20: float64
+sma_50: float64
+sma_100: float64
+sma_200: float64
+ema_5: float64
+ema_10: float64
+ema_20: float64
+ema_50: float64
+ema_100: float64
+ema_200: float64
+rsi_7: float64
+rsi_14: float64
+rsi_21: float64
+atr_7: float64
+atr_14: float64
+atr_21: float64
+atr_14_pips: float64
+macd: float64
+macd_signal: float64
+macd_histogram: float64
+volume_sma_5: float64
+volume_sma_10: float64
+volume_sma_20: float64
+volume_sma_50: float64
+volume_ratio_5: float64
+volume_ratio_20: float64
+previous_high: float64
+previous_low: float64
+previous_close: float64
+distance_from_previous_high: float64
+distance_from_previous_low: float64
+rolling_high_5: float64
+rolling_low_5: float64
+rolling_high_10: float64
+rolling_low_10: float64
+rolling_high_20: float64
+rolling_low_20: float64
+rolling_high_50: float64
+rolling_low_50: float64
+rolling_high_100: float64
+rolling_low_100: float64
+distance_to_high_5: float64
+distance_to_low_5: float64
+distance_to_high_10: float64
+distance_to_low_10: float64
+distance_to_high_20: float64
+distance_to_low_20: float64
+distance_to_high_50: float64
+distance_to_low_50: float64
+breakout_high_5: float64
+breakout_low_5: float64
+breakout_high_10: float64
+breakout_low_10: float64
+breakout_high_20: float64
+breakout_low_20: float64
+breakout_high_50: float64
+breakout_low_50: float64
+close_vs_ema20: float64
+close_vs_ema50: float64
+close_vs_ema100: float64
+close_vs_ema200: float64
+ema20_vs_ema50: float64
+ema50_vs_ema100: float64
+ema100_vs_ema200: float64
+above_ema20: float64
+above_ema50: float64
+above_ema100: float64
+above_ema200: float64
+rolling_std_10: float64
+rolling_std_20: float64
+rolling_std_50: float64
+position_in_range_10: float64
+position_in_range_20: float64
+position_in_range_50: float64
+position_in_range_100: float64
+future_return_1: float64
+future_return_3: float64
+future_return_5: float64
+future_return_10: float64
+future_return_20: float64
+future_max_return_5: float64
+future_min_return_5: float64
+future_max_return_10: float64
+future_min_return_10: float64
+future_max_return_20: float64
+future_min_return_20: float64
+target_up_5: int64
+target_up_10: int64
+target_up_20: int64

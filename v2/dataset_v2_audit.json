@@ -1,0 +1,110 @@
+{
+    "source_dataset": "dataset_clean-200.csv",
+    "output_dataset": "dataset_v2.csv",
+    "rows_total": 65877,
+    "first_timestamp": "2016-01-26 01:00:00+00:00",
+    "last_timestamp": "2026-08-25 18:00:00+00:00",
+    "horizon_bars": 10,
+    "sl_atr_multiplier": 1.5,
+    "tp_atr_multiplier": 4.0,
+    "features": [
+        "body_ratio",
+        "close_position_in_range",
+        "open_position_in_range",
+        "bullish",
+        "bearish",
+        "doji",
+        "upper_wick_ratio",
+        "lower_wick_ratio",
+        "close_vs_ema20",
+        "close_vs_ema50",
+        "close_vs_ema100",
+        "close_vs_ema200",
+        "ema20_vs_ema50",
+        "ema50_vs_ema100",
+        "ema100_vs_ema200",
+        "above_ema20",
+        "above_ema50",
+        "above_ema100",
+        "above_ema200",
+        "distance_from_previous_high",
+        "distance_from_previous_low",
+        "distance_to_high_5",
+        "distance_to_low_5",
+        "distance_to_high_10",
+        "distance_to_low_10",
+        "distance_to_high_20",
+        "distance_to_low_20",
+        "distance_to_high_50",
+        "distance_to_low_50",
+        "breakout_high_5",
+        "breakout_low_5",
+        "breakout_high_10",
+        "breakout_low_10",
+        "breakout_high_20",
+        "breakout_low_20",
+        "breakout_high_50",
+        "breakout_low_50"
+    ],
+    "legacy_future_target_columns_removed": [
+        "future_return_1",
+        "future_return_3",
+        "future_return_5",
+        "future_return_10",
+        "future_return_20",
+        "future_max_return_5",
+        "future_min_return_5",
+        "future_max_return_10",
+        "future_min_return_10",
+        "future_max_return_20",
+        "future_min_return_20",
+        "target_up_5",
+        "target_up_10",
+        "target_up_20"
+    ],
+    "development_period": {
+        "start": "2016-01-26 01:00:00",
+        "end": "2023-12-31 23:59:59",
+        "rows": 49404,
+        "audited_rows_after_boundary_purge": 49394
+    },
+    "development_target_distribution": {
+        "target_long_success_10": {
+            "valid_rows": 49394,
+            "positive_rows": 19604,
+            "negative_rows": 29790,
+            "positive_rate": 0.3968903105640361
+        },
+        "target_short_success_10": {
+            "valid_rows": 49394,
+            "positive_rows": 18993,
+            "negative_rows": 30401,
+            "positive_rate": 0.38452038709154956
+        }
+    },
+    "development_exit_reason_counts": {
+        "long": {
+            "SL": 22031,
+            "TIME_PROFIT": 15932,
+            "TIME_LOSS": 7552,
+            "TP": 3660,
+            "SL_AMBIGUOUS": 92,
+            "TP_GAP": 12,
+            "SL_GAP": 115
+        },
+        "short": {
+            "SL": 22473,
+            "TIME_PROFIT": 15254,
+            "TIME_LOSS": 7788,
+            "TP": 3722,
+            "SL_AMBIGUOUS": 62,
+            "SL_GAP": 78,
+            "TP_GAP": 17
+        }
+    },
+    "final_unavailable_target_rows": {
+        "target_long_success_10": 10,
+        "target_short_success_10": 10
+    },
+    "validation_and_test_target_statistics_intentionally_hidden": true
+}

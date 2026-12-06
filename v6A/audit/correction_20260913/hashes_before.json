@@ -1,0 +1,47 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "7B30C85C6FD24CF923B77E2AD5CA1D5FEB1024516DEB6293DA0420F03B02024F",
+    "Path": "C:\\cTraderLogs\\v6A\\config_v6a.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "41573A8BFAE267F5DF96EEA2F9AE896D3CBFDC737C51FB54DD66DEE8547F7374",
+    "Path": "C:\\cTraderLogs\\v6A\\frozen_protocol_v6a.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "98895499ABED35C73F56674E6C06B8B2256F5CCDEAE60724A1854477FEF44583",
+    "Path": "C:\\cTraderLogs\\v6A\\breakout_engine_v6a.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "14FCA17D5211D3315782B8B5D65698BE02E1DF0522D4F126F736172EC0A00ED9",
+    "Path": "C:\\cTraderLogs\\v6A\\run_diagnostics_v6a.py"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2398AD7903EAC6041BBC87A73D2ADC0D9A223891A4843719DBD6F72275C8CF74",
+    "Path": "C:\\cTraderLogs\\v6A\\dataset_v4a.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2398AD7903EAC6041BBC87A73D2ADC0D9A223891A4843719DBD6F72275C8CF74",
+    "Path": "C:\\cTraderLogs\\v4A\\dataset_v4a.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "591456A4ADE1C9E1A6160E99C030E6D2F85715913F92A3B4EAC92A7198290A39",
+    "Path": "C:\\cTraderLogs\\v6A\\oos_predictions_v4a.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "591456A4ADE1C9E1A6160E99C030E6D2F85715913F92A3B4EAC92A7198290A39",
+    "Path": "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\oos_predictions_v4a.csv"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2515ECE01A921A13607754879C30D159F3B03C0D85807BA4EF45F08172F0A8C6",
+    "Path": "C:\\cTraderLogs\\v6A\\EURUSD_M1_2016_2023.csv"
+  }
+]

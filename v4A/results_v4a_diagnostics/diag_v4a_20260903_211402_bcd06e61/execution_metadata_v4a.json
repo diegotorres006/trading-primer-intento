@@ -1,0 +1,21 @@
+{
+  "run_id": "bcd06e61-09ad-47b7-a6d0-9aebc90949f5",
+  "started_at": "2026-09-03T21:14:02.750648+00:00",
+  "finished_at": "2026-09-03T21:14:10.592678+00:00",
+  "stage": "V4A_EXCURSION_DIAGNOSTICS",
+  "model_fits_executed": 14,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "underlying_models": 2,
+  "targets": [
+    "UP_EXCURSION",
+    "DOWN_EXCURSION"
+  ],
+  "horizon_bars": 10,
+  "entry_reference": "open[t+1]",
+  "normalization": "ATR[t]",
+  "costs_applied": false,
+  "stops_or_targets_applied": false,
+  "results_directory": "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61"
+}

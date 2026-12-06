@@ -1,0 +1,36 @@
+{
+  "stage": "V6A_EXPANSION_BREAKOUT_CONFIRMATION_DIAGNOSTICS",
+  "purpose": "Test whether frozen V4A magnitude predictions plus causal M1 breakout confirmation can recover usable direction without training a directional model.",
+  "model_fits_v6a": 0,
+  "expansion_selection": {
+    "rule": "max(train_percentile_up, train_percentile_down) >= 0.90",
+    "source": "Frozen V4A OOS predictions; percentiles are relative to each window's TRAIN distribution"
+  },
+  "breakout_confirmation": {
+    "levels": "High/Low of H1 signal bar t",
+    "starts": "At signal close = timestamp[t] + 1 hour",
+    "confirmation_minutes": 120,
+    "reason": "20% of frozen 10-hour horizon",
+    "upper_first": "LONG",
+    "lower_first": "SHORT",
+    "same_m1_both": "AMBIGUOUS and excluded",
+    "entry": "Open of next available M1 after breakout minute"
+  },
+  "diagnostic_horizon": {
+    "minutes_from_signal_close": 600,
+    "first_passage_distance_atr": 1.0
+  },
+  "hard_filters": {
+    "min_selected_confirmed_rows": 1000,
+    "min_selected_mean_edge_atr": 0.20,
+    "min_selected_dominance_rate": 0.55,
+    "min_positive_edge_windows": 5,
+    "min_selected_mfe_lift_vs_all": 1.10
+  },
+  "economic_backtest": false,
+  "costs": false,
+  "stop_loss": null,
+  "take_profit": null,
+  "validation_2024": "untouched",
+  "test_2025_2026": "untouched"
+}

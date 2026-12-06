@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "gates_computed_from": "oos_predictions_v7a.csv",
+  "oos_sha256": "0926a818f8a526000d064b5085a5f3bb37bffcc81d92bfbd115492602067886d",
+  "train_ecdf_recomputed_from_each_saved_train_prediction_file": true,
+  "exactly_five_fits": true
+}

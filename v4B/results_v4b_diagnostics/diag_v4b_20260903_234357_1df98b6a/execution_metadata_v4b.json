@@ -1,0 +1,21 @@
+{
+  "run_id": "1df98b6a-6c53-47b5-962f-12f3a47ff44f",
+  "started_at": "2026-09-03T23:43:57.972207+00:00",
+  "finished_at": "2026-09-03T23:44:01.652756+00:00",
+  "stage": "V4B_DIRECT_DIRECTIONAL_BIAS_DIAGNOSTICS",
+  "model_fits_executed": 7,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "underlying_models": 1,
+  "target": "target_directional_bias_10_atr",
+  "target_definition": "target_up_excursion_10_atr - target_down_excursion_10_atr",
+  "horizon_bars": 10,
+  "entry_reference": "open[t+1] inherited from V4A",
+  "normalization": "ATR[t]",
+  "hyperparameter_search": false,
+  "threshold_search": false,
+  "costs_applied": false,
+  "stops_or_targets_applied": false,
+  "results_directory": "C:\\cTraderLogs\\v4B\\results_v4b_diagnostics\\diag_v4b_20260903_234357_1df98b6a"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-09-14T17:06:39.940618+00:00",
+  "method": "Independent arithmetic and average-rank correlation from persisted OOS, not metrics_v7a; no fit or inference",
+  "gates_recalculated": {
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false,
+    "G6": true,
+    "G7": false,
+    "G8": false
+  },
+  "pooled": {
+    "n_oos": 28624,
+    "n_q90": 2625,
+    "spearman": 0.005076830875338007,
+    "mean_target_baseline_atr": -0.04985064331202442,
+    "mean_target_q90_atr": -0.06710569922988091,
+    "dominance_q90": 0.4838095238095238,
+    "uplift_q90_atr": -0.01725505591785649
+  },
+  "macro": {
+    "macro_mean_edge_q90_atr": -0.06670805353229518,
+    "macro_uplift_q90_atr": -0.016956701872316727
+  },
+  "checks": [
+    "All existing artifact hashes",
+    "Frozen protocol/config/source hashes before and after",
+    "DEVELOPMENT H1 timestamp-source byte-prefix hash",
+    "Five fit pairs in log, five models, 200 trees and 21 features each",
+    "All causal audits passed before first fit",
+    "Target/selection lineage, saved TRAIN ECDF and split membership",
+    "No signal/entry/outcome horizon at or beyond 2024",
+    "Pooled/annual/high-expansion/CSV/macro agreement"
+  ],
+  "v7a_additional_fits": 0,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "v7b_executions": 0
+}

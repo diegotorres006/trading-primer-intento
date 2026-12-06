@@ -1,0 +1,33 @@
+{
+  "unchanged": true,
+  "sha256": {
+    "C:\\cTraderLogs\\v7A\\audit\\package_proposal_02.py": "a27ce19873e72f306492fc8280d5e3d0ca084e8a36d1b6e021ee90435b15fc6e",
+    "C:\\cTraderLogs\\v7A\\audit\\proposal_01_to_02.diff": "66ea8938c3c5a4a99cba774af4d0ada6a26e84a438c8103963f8b6530ee4c7f7",
+    "C:\\cTraderLogs\\v7A\\audit\\proposal_02_verification.json": "66c16af182c2c440cd92b486251a2705b2da449e045ed79fc95b791861048d9e",
+    "C:\\cTraderLogs\\v7A\\config_v7a.json": "00c6aea50a05a46de005d38e5992d0e1f95921c5bfa2a4ed26e6f459edf4d10b",
+    "C:\\cTraderLogs\\v7A\\feature_schema_v7a.json": "c361de172cff5adae4ed236a9bce8ffdd1bc7e94ffce11cff6bbc8956ab2e238",
+    "C:\\cTraderLogs\\v7A\\FROZEN_PROTOCOL_V7A.md": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+    "C:\\cTraderLogs\\v7A\\revisions\\V7A-PROPOSAL-01\\FROZEN_PROTOCOL_V7A.md": "a529e951104d2be494be9a0ab3a68c3c484a1f62d543a4c8d014c8c8fe636552",
+    "C:\\cTraderLogs\\v7A\\revisions\\V7A-PROPOSAL-01\\protocol_sha256.json": "722952f7abf3a966d60050be88c82ec6fad68b8f794a52299e73e623152382d2",
+    "C:\\cTraderLogs\\v7A\\revisions\\V7A-PROPOSAL-02\\config_v7a.json": "00c6aea50a05a46de005d38e5992d0e1f95921c5bfa2a4ed26e6f459edf4d10b",
+    "C:\\cTraderLogs\\v7A\\revisions\\V7A-PROPOSAL-02\\feature_schema_v7a.json": "c361de172cff5adae4ed236a9bce8ffdd1bc7e94ffce11cff6bbc8956ab2e238",
+    "C:\\cTraderLogs\\v7A\\revisions\\V7A-PROPOSAL-02\\FROZEN_PROTOCOL_V7A.md": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+    "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\breakout_events_v6a.csv": "7900d988c2db6b467a12095f0dd61bb8363781bcb6ba0aaac2eebe86f024fb99",
+    "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\summary_v6a.json": "480cc5b9dbadd3344447b96de63636062ae3a23e376c357f928933583ae58450",
+    "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\execution_metadata_v6a.json": "b240e51867748fd82aa47bcb4287be7fe05431b040f2cecee954e05a8f0b4fb9",
+    "C:\\cTraderLogs\\v6A\\EURUSD_M1_2016_2023.csv": "2515ece01a921a13607754879c30d159f3b03c0d85807ba4ef45f08172f0a8c6",
+    "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\oos_predictions_v4a.csv": "591456a4ade1c9e1a6160e99c030e6d2f85715913f92a3b4eac92a7198290a39",
+    "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\execution_metadata_v4a.json": "3ec48ee832eb32029b41a6d1c9ef5d3239408db6f62bc27159bfc8ff558f1ca2",
+    "C:\\cTraderLogs\\v7A\\manifest_sha256.json": "3bfb904aa0dc19f9d2951bb2e8eb7103a44c3b79feb8449c1c5eda62383a1416",
+    "C:\\cTraderLogs\\v7A\\features_v7a.py": "ddf083087ddccde45a27ed8575f5cc857bbedd76e5cd53c2a45d1505736cb7a0",
+    "C:\\cTraderLogs\\v7A\\lineage_v7a.py": "c79da7eeba3bcd003e423f453011a713f5e23d985698b97652c5d740a75caf75",
+    "C:\\cTraderLogs\\v7A\\metrics_v7a.py": "75301fb9cf3ddf0792cba9072277369a08fc23af656e9d6d08059fd40a6a7c46",
+    "C:\\cTraderLogs\\v7A\\run_diagnostics_v7a.py": "572ccdb0d2234955278d232380a761c06cc4013bad222221dcca689fb4c37496",
+    "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\walk_forward_diagnostics_v4a.csv": "8e7094043390738362c398feaed177d5637408743213398f0eca5bc3543d4435",
+    "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\analysis_system_v4a.log": "0c46420b5d8a20dc97cf6301b8e7120ee74de014c6f8d0a0ea9a273966d802e4",
+    "C:\\cTraderLogs\\v4A\\config_v4a.py": "bdebdee309362951f86e3f4bbc716c3e6d92ce9d8a992397858e2bc86480abda",
+    "C:\\cTraderLogs\\v4A\\run_diagnostics_v4a.py": "5295a5a792d7c9c515b9aa8ecb92387174ceecd118e1771fe2590fd91bb176e3",
+    "C:\\cTraderLogs\\v4A\\trading_logic_v4a.py": "acb0518f809e47f6bf8ec43b09ecb99f45faeb82a4830335a994014e660826b2",
+    "C:\\cTraderLogs\\v4A\\dataset_v4a_audit.json": "0d67961c8056c9cfc6d2fb0c969941afb77088bc9c0f707cef5293c5b753ad57"
+  }
+}

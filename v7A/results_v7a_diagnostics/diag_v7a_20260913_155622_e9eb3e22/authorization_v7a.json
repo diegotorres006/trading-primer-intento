@@ -1,0 +1,15 @@
+{
+  "record_type": "EXPLICIT_USER_AUTHORIZATION",
+  "recorded_at_utc": "2026-09-13T15:56:22.074729+00:00",
+  "run_id": "e9eb3e22-a6a3-48b3-a496-0a0698c40a72",
+  "revision": "V7A-PROPOSAL-02",
+  "official_protocol_sha256": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+  "execution_authorized": true,
+  "development_only": true,
+  "validation_execution_authorized": false,
+  "test_execution_authorized": false,
+  "v7b_authorized": false,
+  "required_v7a_fits_after_all_audits_pass": 5,
+  "on_audit_failure": "INVALID_RUN; stop, no retry or criteria repair",
+  "user_authorization": "AUTORIZO LA EJECUCIÓN DE V7A-PROPOSAL-02. Congela como protocolo oficial el SHA256 indicado. No ejecutar VALIDATION/TEST ni V7B. Detener después del informe."
+}

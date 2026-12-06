@@ -1,0 +1,65 @@
+{
+  "eligible": false,
+  "params": {
+    "learning_rate": 0.01,
+    "max_depth": 3,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "metrics": {
+    "rows": 39334,
+    "mean_actual_bias_atr": -0.024055146397806124,
+    "median_actual_bias_atr": 0.0233486482352969,
+    "mean_predicted_bias_atr": 0.11516509257375179,
+    "spearman": 0.004879956952402357,
+    "pearson": -0.0018745476977447657,
+    "mae_atr": 2.0335131731456833,
+    "rmse_atr": 2.7505140945119653,
+    "sign_accuracy": 0.503739506486899,
+    "train_q90_rows": 6925,
+    "train_q90_mean_actual_bias_atr": 0.010922929935521302,
+    "train_q90_positive_rate": 0.515667870036101,
+    "train_q10_rows": 3610,
+    "train_q10_mean_actual_bias_atr": 0.1199727904563473,
+    "train_q10_negative_rate": 0.4814404432132964,
+    "top_bottom_spread_atr": -0.109049860520826,
+    "bin_monotonicity": 0.22424242424242422
+  },
+  "positive_spearman_windows": 4,
+  "total_wf_windows": 7,
+  "hard_filters": {
+    "min_oos_rows": 30000,
+    "min_spearman": 0.1,
+    "min_pearson": 0.1,
+    "min_positive_spearman_windows": 5,
+    "min_top_decile_actual_bias_atr": 0.5,
+    "max_bottom_decile_actual_bias_atr": -0.5,
+    "min_top_bottom_spread_atr": 1.0,
+    "min_bin_monotonicity": 0.7
+  },
+  "rejection_reasons": [
+    "MIN_SPEARMAN",
+    "MIN_PEARSON",
+    "MIN_POSITIVE_SPEARMAN_WINDOWS",
+    "MIN_TOP_DECILE_ACTUAL_BIAS_ATR",
+    "MAX_BOTTOM_DECILE_ACTUAL_BIAS_ATR",
+    "MIN_TOP_BOTTOM_SPREAD_ATR",
+    "MIN_BIN_MONOTONICITY"
+  ],
+  "v4b_benchmark": {
+    "spearman": -0.002086540902086007,
+    "pearson": -0.01222795546645942,
+    "train_q90_mean_actual_bias_atr": -0.03108810997523961,
+    "train_q10_mean_actual_bias_atr": -0.0671750402706329,
+    "top_bottom_spread_atr": 0.03608693029539328,
+    "bin_monotonicity": 0.01818181818181818,
+    "positive_spearman_windows": 4
+  },
+  "delta_vs_v4b": {
+    "spearman": 0.006966497854488364,
+    "pearson": 0.010353407768714655,
+    "top_bottom_spread_atr": -0.14513679081621927,
+    "bin_monotonicity": 0.20606060606060603,
+    "positive_spearman_windows": 0
+  }
+}

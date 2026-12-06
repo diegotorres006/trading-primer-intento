@@ -1,0 +1,118 @@
+{
+  "verified_at_utc": "2026-09-13T06:15:56.269583+00:00",
+  "status": "PASS",
+  "run_id": "a7d65462-d58b-45f1-ab23-edf8a60df37b",
+  "results_directory": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462",
+  "verification": [
+    "All six output artifacts read",
+    "All scope and WF aggregates reconciled",
+    "Five gates recomputed against unchanged preregistered values",
+    "Entry/confirmation chronology and DEVELOPMENT horizons checked",
+    "Input/config/protocol/engine hashes unchanged; runner equals preflight hash"
+  ],
+  "gates": {
+    "min_selected_confirmed_rows": {
+      "observed": 5875,
+      "minimum": 1000,
+      "pass": true
+    },
+    "min_selected_mean_edge_atr": {
+      "observed": -0.07048702456919839,
+      "minimum": 0.2,
+      "pass": false
+    },
+    "min_selected_dominance_rate": {
+      "observed": 0.4869787234042553,
+      "minimum": 0.55,
+      "pass": false
+    },
+    "min_positive_edge_windows": {
+      "observed": 3,
+      "minimum": 5,
+      "pass": false
+    },
+    "min_selected_mfe_lift_vs_all": {
+      "observed": 1.5607373978239265,
+      "minimum": 1.1,
+      "pass": true
+    }
+  },
+  "eligible_for_v6b": false,
+  "status_counts_all": {
+    "CONFIRMED": 36432,
+    "NO_BREAKOUT": 2522,
+    "NO_M1_CONFIRMATION_DATA": 335,
+    "AMBIGUOUS_SAME_M1": 43,
+    "NO_POST_BREAKOUT_ENTRY": 2
+  },
+  "status_counts_selected": {
+    "CONFIRMED": 5875,
+    "NO_BREAKOUT": 180,
+    "AMBIGUOUS_SAME_M1": 5
+  },
+  "original_run_status_counts": {
+    "NO_M1_CONFIRMATION_DATA": 39334
+  },
+  "windows": [
+    {
+      "window": 0,
+      "selected": 790,
+      "confirmed": 764,
+      "edge_atr": 0.0068709849742162096,
+      "dominance": 0.5039267015706806
+    },
+    {
+      "window": 1,
+      "selected": 1291,
+      "confirmed": 1240,
+      "edge_atr": -0.2856122304055171,
+      "dominance": 0.4653225806451613
+    },
+    {
+      "window": 2,
+      "selected": 1115,
+      "confirmed": 1082,
+      "edge_atr": -0.19660164337927816,
+      "dominance": 0.48428835489833644
+    },
+    {
+      "window": 3,
+      "selected": 927,
+      "confirmed": 904,
+      "edge_atr": -0.11898989488357131,
+      "dominance": 0.46792035398230086
+    },
+    {
+      "window": 4,
+      "selected": 796,
+      "confirmed": 779,
+      "edge_atr": -0.10994480061714813,
+      "dominance": 0.46469833119383824
+    },
+    {
+      "window": 5,
+      "selected": 717,
+      "confirmed": 694,
+      "edge_atr": 0.3286605748551601,
+      "dominance": 0.5389048991354467
+    },
+    {
+      "window": 6,
+      "selected": 424,
+      "confirmed": 412,
+      "edge_atr": 0.2734098730119037,
+      "dominance": 0.5242718446601942
+    }
+  ],
+  "validation_executions": 0,
+  "test_executions": 0,
+  "decision": "V6A fails frozen gates; no V6B, no threshold changes, no VALIDATION/TEST execution.",
+  "output_sha256": {
+    "analysis_system_v6a.log": "259D5258828754488CEE62EA2876FDD0DF16BE14CEECA78EBE1E7BEEC7B549F2",
+    "breakout_events_v6a.csv": "7900D988C2DB6B467A12095F0DD61BB8363781BCB6BA0AAAC2EEBE86F024FB99",
+    "execution_metadata_v6a.json": "B240E51867748FD82AA47BCB4287BE7FE05431B040F2CECEE954E05A8F0B4FB9",
+    "expansion_selection_diagnostics_v6a.csv": "96D75A6D66D8B9E3FAB194D27E0736B202F43A8FB47E7477F92BC831BE6758EC",
+    "summary_v6a.json": "480CC5B9DBADD3344447B96DE63636062AE3A23E376C357F928933583AE58450",
+    "walk_forward_diagnostics_v6a.csv": "B2EF0FC88F2C44D315D4B9D9EB4A11A6AE6DDC3D83316F1CD375E2F03F289A77"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "e880d276-485a-4365-94a7-a8007df9c929",
+  "started_at": "2026-09-03T17:26:18.149941+00:00",
+  "finished_at": "2026-09-03T17:26:23.405113+00:00",
+  "model_fits_executed": 14,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "python_version": "3.11.9",
+  "pandas_version": "3.0.5",
+  "numpy_version": "2.4.6",
+  "xgboost_version": "3.2.0",
+  "results_directory": "C:\\cTraderLogs\\v3B\\results_v3b\\run_v3b_20260903_172618_e880d276"
+}

@@ -1,0 +1,1 @@
+Loaded collection does not reach requested month end. last_loaded=2016-01-03T22:05:01.1530000Z; requested_end=2024-01-01T00:00:00.0000000Z. Run the exporter from a connected cTrader instance whose tick collection includes data after the target month.

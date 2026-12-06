@@ -1,0 +1,29 @@
+{
+  "run_id": "15dc2c2e-fd81-462d-bb30-bee9be9327ff",
+  "started_at": "2026-09-12T16:48:50.205773+00:00",
+  "finished_at": "2026-09-12T16:48:55.930174+00:00",
+  "stage": "V5A_MULTI_TIMEFRAME_DIRECTIONAL_FEATURES",
+  "model_fits_executed": 7,
+  "development_only": true,
+  "validation_executions": 0,
+  "test_executions": 0,
+  "underlying_models": 1,
+  "feature_count": 108,
+  "feature_groups": {
+    "h1_base": 57,
+    "h4": 16,
+    "d1": 18,
+    "session": 17
+  },
+  "only_methodological_change_vs_v4b": "features: H1 base -> H1 + H4 + D1 + session structure",
+  "target": "target_directional_bias_10_atr",
+  "target_definition": "target_up_excursion_10_atr - target_down_excursion_10_atr",
+  "horizon_bars": 10,
+  "entry_reference": "open[t+1] inherited from V4A",
+  "normalization": "ATR[t]",
+  "hyperparameter_search": false,
+  "threshold_search": false,
+  "costs_applied": false,
+  "stops_or_targets_applied": false,
+  "results_directory": "C:\\cTraderLogs\\v5A\\results_v5a_diagnostics\\diag_v5a_20260912_164850_15dc2c2e"
+}

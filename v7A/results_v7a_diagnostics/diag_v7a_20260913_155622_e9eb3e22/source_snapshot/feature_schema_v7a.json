@@ -1,0 +1,112 @@
+{
+  "revision": "V7A-PROPOSAL-02",
+  "count": 21,
+  "features": [
+    {
+      "index": 1,
+      "name": "v4a_predicted_total_atr",
+      "formula": "predicted_up_atr + predicted_down_atr; magnitud congelada"
+    },
+    {
+      "index": 2,
+      "name": "v4a_expansion_percentile",
+      "formula": "max(train_percentile_up, train_percentile_down); magnitud relativa a TRAIN V4A"
+    },
+    {
+      "index": 3,
+      "name": "v4a_predicted_bias_aligned_atr",
+      "formula": "d × (predicted_up_atr − predicted_down_atr); contraste favorable/adverso ya congelado"
+    },
+    {
+      "index": 4,
+      "name": "v4a_percentile_bias_aligned",
+      "formula": "d × (train_percentile_up − train_percentile_down)"
+    },
+    {
+      "index": 5,
+      "name": "breakout_delay_fraction",
+      "formula": "(b − (t+1h)) en minutos / 120; retraso observado"
+    },
+    {
+      "index": 6,
+      "name": "breakout_overshoot_atr",
+      "formula": "d × (F − L) / A; extremo alcanzado más allá del nivel"
+    },
+    {
+      "index": 7,
+      "name": "signal_h1_range_atr",
+      "formula": "(signal_high − signal_low) / A"
+    },
+    {
+      "index": 8,
+      "name": "momentum_5m_aligned_atr",
+      "formula": "d × (Close_b − Close_(b−5min)) / A"
+    },
+    {
+      "index": 9,
+      "name": "momentum_15m_aligned_atr",
+      "formula": "d × (Close_b − Close_(b−15min)) / A"
+    },
+    {
+      "index": 10,
+      "name": "momentum_30m_aligned_atr",
+      "formula": "d × (Close_b − Close_(b−30min)) / A"
+    },
+    {
+      "index": 11,
+      "name": "path_efficiency_30m_aligned",
+      "formula": "d × (Close_b − Close_(b−30min)) / Σ_W30 abs(ΔC_i); rango [−1,+1]"
+    },
+    {
+      "index": 12,
+      "name": "tick_volume_imbalance_15m_aligned",
+      "formula": "Σ_W15[d × sign(Close_i−Open_i) × TickVolume_i] / Σ_W15 TickVolume_i; doji=0"
+    },
+    {
+      "index": 13,
+      "name": "tick_volume_acceleration_5_vs_25",
+      "formula": "ln((mean_W5 TickVolume + 1)/(mean_P25 TickVolume + 1)); actividad reciente frente a previa"
+    },
+    {
+      "index": 14,
+      "name": "range_acceleration_5_vs_25",
+      "formula": "(mean_W5 R − mean_P25 R)/(mean_W5 R + mean_P25 R), R=(High−Low)/A; proxy de aceleración de volatilidad, [−1,+1]"
+    },
+    {
+      "index": 15,
+      "name": "breakout_body_aligned_atr",
+      "formula": "d × (Close_b − Open_b) / A"
+    },
+    {
+      "index": 16,
+      "name": "breakout_close_location_aligned",
+      "formula": "d × [2(Close_b−Low_b)/(High_b−Low_b)−1]"
+    },
+    {
+      "index": 17,
+      "name": "rejection_from_favorable_extreme_atr",
+      "formula": "−d × (F − Close_b) / A; retroceso desde el extremo favorable, siempre <=0; incluye mecha/rechazo, no otra variable duplicada de wick"
+    },
+    {
+      "index": 18,
+      "name": "breakout_close_beyond_level_atr",
+      "formula": "d × (Close_b − L) / A; retención o rechazo del nivel al cierre"
+    },
+    {
+      "index": 19,
+      "name": "entry_open_beyond_level_atr",
+      "formula": "d × (Open_e − L) / A; posición real al entrar"
+    },
+    {
+      "index": 20,
+      "name": "entry_gap_aligned_atr",
+      "formula": "d × (Open_e − Close_b) / A; cambio de precio ya conocido al Open"
+    },
+    {
+      "index": 21,
+      "name": "history_coverage_30m",
+      "formula": "número de timestamps M1 observados en W30 / 30; cobertura exclusivamente pasada"
+    }
+  ],
+  "unchanged_from": "V7A-PROPOSAL-01"
+}

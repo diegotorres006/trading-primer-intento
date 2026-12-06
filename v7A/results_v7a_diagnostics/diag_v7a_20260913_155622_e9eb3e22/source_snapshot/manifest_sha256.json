@@ -1,0 +1,44 @@
+{
+  "revision": "V7A-PROPOSAL-02",
+  "algorithm": "SHA256",
+  "artifacts": {
+    "audit\\package_proposal_02.py": "a27ce19873e72f306492fc8280d5e3d0ca084e8a36d1b6e021ee90435b15fc6e",
+    "audit\\proposal_01_to_02.diff": "66ea8938c3c5a4a99cba774af4d0ada6a26e84a438c8103963f8b6530ee4c7f7",
+    "audit\\proposal_02_verification.json": "66c16af182c2c440cd92b486251a2705b2da449e045ed79fc95b791861048d9e",
+    "config_v7a.json": "00c6aea50a05a46de005d38e5992d0e1f95921c5bfa2a4ed26e6f459edf4d10b",
+    "feature_schema_v7a.json": "c361de172cff5adae4ed236a9bce8ffdd1bc7e94ffce11cff6bbc8956ab2e238",
+    "FROZEN_PROTOCOL_V7A.md": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f",
+    "revisions\\V7A-PROPOSAL-01\\FROZEN_PROTOCOL_V7A.md": "a529e951104d2be494be9a0ab3a68c3c484a1f62d543a4c8d014c8c8fe636552",
+    "revisions\\V7A-PROPOSAL-01\\protocol_sha256.json": "722952f7abf3a966d60050be88c82ec6fad68b8f794a52299e73e623152382d2",
+    "revisions\\V7A-PROPOSAL-02\\config_v7a.json": "00c6aea50a05a46de005d38e5992d0e1f95921c5bfa2a4ed26e6f459edf4d10b",
+    "revisions\\V7A-PROPOSAL-02\\feature_schema_v7a.json": "c361de172cff5adae4ed236a9bce8ffdd1bc7e94ffce11cff6bbc8956ab2e238",
+    "revisions\\V7A-PROPOSAL-02\\FROZEN_PROTOCOL_V7A.md": "978c5a4115f13437ae9d20f2cb80fc6e46adb000566358d49c21981e0f3d584f"
+  },
+  "frozen_inputs": {
+    "v6a_events": {
+      "path": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\breakout_events_v6a.csv",
+      "sha256": "7900d988c2db6b467a12095f0dd61bb8363781bcb6ba0aaac2eebe86f024fb99"
+    },
+    "v6a_summary": {
+      "path": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\summary_v6a.json",
+      "sha256": "480cc5b9dbadd3344447b96de63636062ae3a23e376c357f928933583ae58450"
+    },
+    "v6a_metadata": {
+      "path": "C:\\cTraderLogs\\v6A\\results_v6a_diagnostics\\diag_v6a_20260913_061332_a7d65462\\execution_metadata_v6a.json",
+      "sha256": "b240e51867748fd82aa47bcb4287be7fe05431b040f2cecee954e05a8f0b4fb9"
+    },
+    "m1_development": {
+      "path": "C:\\cTraderLogs\\v6A\\EURUSD_M1_2016_2023.csv",
+      "sha256": "2515ece01a921a13607754879c30d159f3b03c0d85807ba4ef45f08172f0a8c6"
+    },
+    "v4a_archived_oos": {
+      "path": "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\oos_predictions_v4a.csv",
+      "sha256": "591456a4ade1c9e1a6160e99c030e6d2f85715913f92a3b4eac92a7198290a39"
+    },
+    "v4a_archived_metadata": {
+      "path": "C:\\cTraderLogs\\v4A\\results_v4a_diagnostics\\diag_v4a_20260903_211402_bcd06e61\\execution_metadata_v4a.json",
+      "sha256": "3ec48ee832eb32029b41a6d1c9ef5d3239408db6f62bc27159bfc8ff558f1ca2"
+    }
+  },
+  "manifest_self_hash_excluded": true
+}

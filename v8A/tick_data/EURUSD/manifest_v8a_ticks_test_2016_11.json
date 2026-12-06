@@ -1,0 +1,9 @@
+{
+  "kind": "single-month DEVELOPMENT pilot",
+  "diagnostic_version": true,
+  "csv": "C:\\cTraderLogs\\v8A\\tick_data\\EURUSD\\year=2016\\month=11\\EURUSD_ticks_2016_11.csv",
+  "audit": "C:\\cTraderLogs\\v8A\\tick_data\\EURUSD\\year=2016\\month=11\\EURUSD_ticks_2016_11.audit.json",
+  "rows": 2012723,
+  "bytes": 94168558,
+  "sha256": "e54114b3a97d8b8b7e6e55c437eaeeff6d77516a3da78a081b4c0cefc6288ff5"
+}
